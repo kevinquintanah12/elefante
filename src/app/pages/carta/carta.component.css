@@ -1,0 +1,1477 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+
+  --olivo: #69704c;
+  --olivo-oscuro: #454b33;
+  --dorado: #a18a58;
+  --crema: #f6f3ed;
+  --texto: #292b23;
+  --gris: #77776f;
+  --borde: #e7e1d6;
+
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =====================================
+   ENCABEZADO PRINCIPAL
+===================================== */
+
+.carta-hero {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 420px;
+
+  padding: 70px 25px;
+
+  background: linear-gradient(
+    135deg,
+    #252b1e,
+    #454b33,
+    #69704c
+  );
+
+  overflow: hidden;
+}
+
+.carta-hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    #00000025,
+    #00000005
+  );
+
+  pointer-events: none;
+}
+
+.carta-hero-contenido {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 750px;
+
+  text-align: center;
+  color: white;
+}
+
+.etiqueta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  color: #e1cda0;
+
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 500;
+}
+
+.etiqueta span {
+  width: 30px;
+  height: 1px;
+
+  background: #c5ad76;
+}
+
+.carta-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: 400;
+  line-height: 1.15;
+
+  margin: 25px 0;
+}
+
+.carta-hero h1 em {
+  color: #d6c296;
+  font-weight: 400;
+}
+
+.carta-hero p {
+  max-width: 550px;
+
+  margin: 0 auto;
+
+  color: #ffffffe0;
+
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-detalle {
+  display: grid;
+  place-items: center;
+
+  width: 55px;
+  height: 55px;
+
+  margin: 30px auto 0;
+
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+
+  color: #d6c296;
+
+  font-size: 23px;
+}
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
+
+.carta-contenido {
+  width: 100%;
+
+  padding: 65px 30px;
+
+  background: var(--crema);
+}
+
+.carta-contenedor {
+  width: 100%;
+  max-width: 1350px;
+  min-width: 0;
+
+  margin: 0 auto;
+}
+
+/* =====================================
+   PRESENTACIÓN
+===================================== */
+
+.carta-presentacion {
+  max-width: 650px;
+
+  margin: 0 auto 45px;
+
+  text-align: center;
+}
+
+.subtitulo {
+  display: block;
+
+  color: var(--dorado);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.carta-presentacion h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.2;
+
+  color: var(--texto);
+
+  margin: 15px 0;
+}
+
+.carta-presentacion h2 em {
+  color: var(--olivo);
+  font-weight: 400;
+}
+
+.separador {
+  width: 50px;
+  height: 1px;
+
+  margin: 22px auto;
+
+  background: var(--dorado);
+}
+
+.carta-presentacion p {
+  color: var(--gris);
+
+  font-size: 15px;
+  line-height: 1.8;
+
+  margin: 0;
+}
+
+/* =====================================
+   PANEL DE FILTROS
+===================================== */
+
+.panel-filtros {
+  width: 100%;
+  min-width: 0;
+
+  padding: 25px;
+  margin-bottom: 25px;
+
+  background: white;
+
+  border: 1px solid var(--borde);
+  border-radius: 15px;
+
+  box-shadow: 0 5px 25px #292b2305;
+}
+
+.filtros-superiores {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+/* BUSCADOR */
+
+.buscador {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.buscador > i {
+  position: absolute;
+  left: 17px;
+
+  color: var(--olivo);
+
+  font-size: 18px;
+
+  pointer-events: none;
+}
+
+.buscador input {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+
+  padding: 15px 48px;
+
+  background: #faf9f6;
+  color: var(--texto);
+
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+
+  outline: none;
+
+  font-size: 16px;
+
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.buscador input:focus {
+  border-color: var(--olivo);
+
+  box-shadow: 0 0 0 3px #69704c15;
+}
+
+.buscador input::placeholder {
+  color: #929187;
+}
+
+.buscador input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.limpiar-busqueda {
+  position: absolute;
+  right: 5px;
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--gris);
+
+  font-size: 15px;
+}
+
+/* ORDENAR */
+
+.ordenar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.ordenar > i {
+  position: absolute;
+  left: 16px;
+
+  color: var(--olivo);
+
+  font-size: 19px;
+
+  pointer-events: none;
+}
+
+.ordenar select {
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+
+  padding: 14px 32px 14px 45px;
+
+  background: #faf9f6;
+  color: var(--texto);
+
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+
+  font-size: 16px;
+
+  outline: none;
+}
+
+.ordenar select:focus {
+  border-color: var(--olivo);
+}
+
+/* =====================================
+   CATEGORÍAS
+===================================== */
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.categoria {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+
+  min-height: 44px;
+
+  padding: 11px 18px;
+
+  background: #f6f3ed;
+  color: var(--texto);
+
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.categoria i {
+  color: var(--dorado);
+
+  font-size: 16px;
+}
+
+.categoria.activa {
+  background: var(--olivo);
+  color: white;
+
+  border-color: var(--olivo);
+}
+
+.categoria.activa i {
+  color: white;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .categoria:hover:not(.activa) {
+    background: #eae7dc;
+    border-color: var(--olivo);
+  }
+
+}
+
+/* =====================================
+   RESULTADOS
+===================================== */
+
+.resultados {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin: 25px 0;
+
+  color: var(--gris);
+
+  font-size: 13px;
+}
+
+.resultados strong {
+  color: var(--olivo);
+  font-weight: 700;
+}
+
+.limpiar-filtros {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  min-height: 44px;
+
+  padding: 5px 0;
+
+  background: transparent;
+  color: var(--olivo);
+
+  border: none;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =====================================
+   CUADRÍCULA DE PLATILLOS
+
+   Funciona incluso si Bootstrap
+   no está cargado.
+===================================== */
+
+.carta-contenedor .row {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 24px;
+
+  width: 100%;
+
+  margin: 0;
+}
+
+.carta-contenedor .row > div {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  padding: 0;
+  margin: 0;
+}
+
+/* =====================================
+   TARJETAS DE PLATILLOS
+===================================== */
+
+.platillo-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  background: white;
+
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+
+  overflow: hidden;
+
+  box-shadow: 0 5px 20px #292b2307;
+
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .platillo-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 30px #292b2312;
+  }
+
+}
+
+/* =====================================
+   IMAGEN DEL PLATILLO
+===================================== */
+
+.platillo-imagen {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 10;
+
+  background: #e9e5da;
+
+  overflow: hidden;
+}
+
+.platillo-imagen img {
+  position: absolute;
+  inset: 0;
+
+  z-index: 1;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.5s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .platillo-card:hover img {
+    transform: scale(1.045);
+  }
+
+}
+
+/* IMAGEN CUANDO NO HAY FOTO */
+
+.imagen-placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: linear-gradient(
+    145deg,
+    #454b33,
+    #69704c
+  );
+
+  color: #d6c296;
+}
+
+.imagen-placeholder i {
+  font-size: 38px;
+}
+
+.imagen-placeholder span {
+  font-family: Georgia, serif;
+
+  font-size: 23px;
+  letter-spacing: 4px;
+}
+
+.imagen-placeholder small {
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+/* ETIQUETA DE CATEGORÍA */
+
+.platillo-categoria {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+
+  z-index: 2;
+
+  max-width: calc(100% - 28px);
+
+  padding: 8px 13px;
+
+  background: #ffffffed;
+  color: var(--olivo-oscuro);
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  box-shadow: 0 3px 10px #00000012;
+}
+
+/* =====================================
+   INFORMACIÓN DEL PLATILLO
+===================================== */
+
+.platillo-contenido {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+
+  padding: 23px;
+}
+
+.platillo-encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.platillo-encabezado h3 {
+  flex: 1;
+  min-width: 0;
+
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+
+  color: var(--texto);
+
+  margin: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.platillo-precio {
+  flex-shrink: 0;
+
+  color: var(--olivo);
+
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  white-space: nowrap;
+}
+
+.platillo-separador {
+  width: 35px;
+  height: 1px;
+
+  margin: 17px 0;
+
+  background: var(--dorado);
+}
+
+.platillo-contenido p {
+  flex: 1;
+
+  margin: 0 0 20px;
+
+  color: var(--gris);
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  overflow-wrap: anywhere;
+}
+
+/* PIE DE TARJETA */
+
+.platillo-inferior {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding-top: 15px;
+
+  border-top: 1px solid var(--borde);
+
+  color: var(--gris);
+
+  font-size: 10px;
+}
+
+.platillo-inferior i {
+  flex-shrink: 0;
+
+  color: var(--dorado);
+
+  font-size: 15px;
+}
+
+.platillo-inferior span {
+  flex: 1;
+  min-width: 0;
+}
+
+.platillo-inferior small {
+  color: var(--olivo);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =====================================
+   ESTADOS DE CARGA Y ERROR
+===================================== */
+
+.estado-carta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 280px;
+
+  padding: 40px 20px;
+  margin: 25px 0;
+
+  background: white;
+
+  border: 1px solid var(--borde);
+  border-radius: 15px;
+
+  text-align: center;
+}
+
+.estado-icono {
+  display: grid;
+  place-items: center;
+
+  width: 70px;
+  height: 70px;
+
+  margin-bottom: 20px;
+
+  background: var(--crema);
+  color: var(--olivo);
+
+  border-radius: 50%;
+
+  font-size: 28px;
+}
+
+.estado-carta h3 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+
+  color: var(--texto);
+
+  margin: 10px 0;
+}
+
+.estado-carta p {
+  max-width: 420px;
+
+  color: var(--gris);
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  margin-bottom: 20px;
+
+  overflow-wrap: anywhere;
+}
+
+.cargando {
+  width: 42px;
+  height: 42px;
+
+  margin-bottom: 20px;
+
+  border: 3px solid #e7e1d6;
+  border-top-color: var(--olivo);
+  border-radius: 50%;
+
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================
+   BOTÓN PRINCIPAL
+===================================== */
+
+.boton-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 50px;
+
+  padding: 14px 25px;
+
+  background: var(--olivo);
+  color: white;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-align: center;
+  text-decoration: none;
+
+  transition: background 0.2s;
+}
+
+.boton-principal:hover {
+  background: var(--olivo-oscuro);
+  color: white;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+/* =====================================
+   NOTA DE LA CARTA
+===================================== */
+
+.carta-nota {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  padding: 22px;
+  margin-top: 35px;
+
+  background: #eeebe2;
+
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+
+.carta-nota i {
+  flex-shrink: 0;
+
+  color: var(--dorado);
+
+  font-size: 21px;
+}
+
+.carta-nota p {
+  margin: 0;
+
+  color: var(--gris);
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   INVITACIÓN A RESERVAR
+===================================== */
+
+.carta-reservacion {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  padding: 80px 25px;
+
+  background: linear-gradient(
+    135deg,
+    #292e20,
+    #454b33
+  );
+
+  overflow: hidden;
+}
+
+.reservacion-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: #00000010;
+
+  pointer-events: none;
+}
+
+.reservacion-contenido {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 650px;
+
+  color: white;
+
+  text-align: center;
+}
+
+.reservacion-contenido > i {
+  display: block;
+
+  margin-bottom: 20px;
+
+  color: #d6c296;
+
+  font-size: 35px;
+}
+
+.reservacion-contenido .subtitulo {
+  color: #d6c296;
+}
+
+.reservacion-contenido h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 400;
+  line-height: 1.2;
+
+  margin: 20px 0;
+}
+
+.reservacion-contenido h2 em {
+  color: #d6c296;
+  font-weight: 400;
+}
+
+.reservacion-contenido p {
+  max-width: 470px;
+
+  margin: 0 auto 30px;
+
+  color: #ffffffc9;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.reservacion-contenido .boton-principal {
+  background: #b49a62;
+  color: #25271e;
+}
+
+.reservacion-contenido .boton-principal:hover {
+  background: #cbb27b;
+}
+
+/* =====================================
+   LAPTOPS
+===================================== */
+
+@media (max-width: 1200px) {
+
+  .carta-contenido {
+    padding: 50px 25px;
+  }
+
+  .carta-contenedor .row {
+    gap: 18px;
+  }
+
+  .platillo-contenido {
+    padding: 19px;
+  }
+
+  .platillo-encabezado h3 {
+    font-size: 21px;
+  }
+
+  .platillo-precio {
+    font-size: 17px;
+  }
+
+}
+
+/* =====================================
+   IPAD Y TABLETS
+===================================== */
+
+@media (max-width: 991px) {
+
+  .carta-hero {
+    min-height: 350px;
+    padding: 55px 25px;
+  }
+
+  .carta-contenedor .row {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+  }
+
+  .carta-presentacion {
+    margin-bottom: 35px;
+  }
+
+  .panel-filtros {
+    padding: 20px;
+  }
+
+  .filtros-superiores {
+    grid-template-columns:
+      minmax(0, 1fr) 220px;
+  }
+
+  .categorias {
+    gap: 8px;
+  }
+
+  .categoria {
+    padding: 10px 14px;
+  }
+
+}
+
+/* =====================================
+   IPHONE Y ANDROID
+===================================== */
+
+@media (max-width: 600px) {
+
+  /* ENCABEZADO */
+
+  .carta-hero {
+    min-height: 280px;
+
+    padding: 40px 20px;
+
+    padding-left: max(
+      20px,
+      env(safe-area-inset-left, 0px)
+    );
+
+    padding-right: max(
+      20px,
+      env(safe-area-inset-right, 0px)
+    );
+  }
+
+  .etiqueta {
+    gap: 10px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .etiqueta span {
+    width: 20px;
+  }
+
+  .carta-hero h1 {
+    font-size: clamp(37px, 11vw, 50px);
+
+    margin: 18px 0;
+  }
+
+  .carta-hero p {
+    max-width: 320px;
+
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .hero-detalle {
+    width: 43px;
+    height: 43px;
+
+    margin-top: 20px;
+
+    font-size: 18px;
+  }
+
+  /* CONTENIDO */
+
+  .carta-contenido {
+    padding: 32px 16px;
+
+    padding-left: max(
+      16px,
+      env(safe-area-inset-left, 0px)
+    );
+
+    padding-right: max(
+      16px,
+      env(safe-area-inset-right, 0px)
+    );
+  }
+
+  .carta-presentacion {
+    margin-bottom: 25px;
+  }
+
+  .subtitulo {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .carta-presentacion h2 {
+    font-size: 29px;
+
+    margin: 12px 0;
+  }
+
+  .separador {
+    margin: 15px auto;
+  }
+
+  .carta-presentacion p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* FILTROS */
+
+  .panel-filtros {
+    padding: 14px;
+
+    margin-bottom: 15px;
+
+    border-radius: 12px;
+  }
+
+  .filtros-superiores {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 16px;
+  }
+
+  .buscador input,
+  .ordenar select {
+    min-height: 50px;
+
+    /* Evita el zoom automático en Safari */
+    font-size: 16px;
+  }
+
+  .buscador input::placeholder {
+    font-size: 14px;
+  }
+
+  /* CATEGORÍAS DESLIZABLES */
+
+  .categorias {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 2px 2px 10px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+
+    overscroll-behavior-x: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #b8bba8 transparent;
+  }
+
+  .categorias::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .categorias::-webkit-scrollbar-thumb {
+    background: #b8bba8;
+    border-radius: 10px;
+  }
+
+  .categoria {
+    flex: 0 0 auto;
+
+    min-height: 44px;
+
+    padding: 10px 14px;
+
+    font-size: 12px;
+  }
+
+  .categoria i {
+    font-size: 15px;
+  }
+
+  /* RESULTADOS */
+
+  .resultados {
+    margin: 15px 0;
+
+    font-size: 12px;
+  }
+
+  .limpiar-filtros {
+    font-size: 11px;
+  }
+
+  /* UNA TARJETA POR FILA */
+
+  .carta-contenedor .row {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .platillo-card {
+    border-radius: 12px;
+  }
+
+  .platillo-imagen {
+    aspect-ratio: 16 / 10;
+  }
+
+  .platillo-categoria {
+    top: 12px;
+    left: 12px;
+
+    padding: 7px 11px;
+
+    font-size: 10px;
+  }
+
+  .platillo-contenido {
+    padding: 19px;
+  }
+
+  .platillo-encabezado {
+    gap: 10px;
+  }
+
+  .platillo-encabezado h3 {
+    font-size: 23px;
+  }
+
+  .platillo-precio {
+    font-size: 19px;
+  }
+
+  .platillo-separador {
+    margin: 13px 0;
+  }
+
+  .platillo-contenido p {
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin-bottom: 17px;
+  }
+
+  .platillo-inferior {
+    padding-top: 12px;
+
+    font-size: 10px;
+  }
+
+  /* ESTADOS */
+
+  .estado-carta {
+    min-height: 240px;
+
+    padding: 30px 18px;
+  }
+
+  .estado-carta h3 {
+    font-size: 23px;
+  }
+
+  .estado-carta p {
+    font-size: 13px;
+  }
+
+  /* NOTA */
+
+  .carta-nota {
+    padding: 15px;
+
+    margin-top: 25px;
+
+    gap: 10px;
+  }
+
+  .carta-nota p {
+    font-size: 11px;
+  }
+
+  .carta-nota i {
+    font-size: 19px;
+  }
+
+  /* RESERVACIÓN */
+
+  .carta-reservacion {
+    padding: 45px 22px;
+
+    padding-bottom: calc(
+      45px + env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  .reservacion-contenido h2 {
+    font-size: 33px;
+  }
+
+  .reservacion-contenido p {
+    font-size: 13px;
+  }
+
+  .reservacion-contenido .boton-principal {
+    width: 100%;
+    max-width: 340px;
+
+    min-height: 54px;
+
+    font-size: 14px;
+  }
+
+}
+
+/* =====================================
+   IPHONE SE Y TELÉFONOS PEQUEÑOS
+===================================== */
+
+@media (max-width: 375px) {
+
+  .carta-hero {
+    min-height: 250px;
+  }
+
+  .carta-hero h1 {
+    font-size: 36px;
+  }
+
+  .carta-contenido {
+    padding-left: max(
+      12px,
+      env(safe-area-inset-left, 0px)
+    );
+
+    padding-right: max(
+      12px,
+      env(safe-area-inset-right, 0px)
+    );
+  }
+
+  .carta-presentacion h2 {
+    font-size: 26px;
+  }
+
+  .panel-filtros {
+    padding: 11px;
+  }
+
+  .platillo-contenido {
+    padding: 15px;
+  }
+
+  .platillo-encabezado h3 {
+    font-size: 20px;
+  }
+
+  .platillo-precio {
+    font-size: 17px;
+  }
+
+  .reservacion-contenido h2 {
+    font-size: 29px;
+  }
+
+}
+
+/* =====================================
+   TELÉFONO HORIZONTAL
+===================================== */
+
+@media (orientation: landscape)
+       and (max-height: 500px)
+       and (min-width: 601px)
+       and (max-width: 950px) {
+
+  .carta-hero {
+    min-height: 250px;
+
+    padding: 30px;
+  }
+
+  .carta-hero h1 {
+    font-size: 45px;
+  }
+
+  .carta-contenedor .row {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}

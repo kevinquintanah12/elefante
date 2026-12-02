@@ -1,0 +1,420 @@
+<!-- =====================================
+     PRESENTACIÓN PRINCIPAL
+====================================== -->
+
+<section class="hero">
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-contenido">
+
+    <span class="hero-etiqueta">
+      <span></span>
+      BENVENUTI A ELEFANTE
+      <span></span>
+    </span>
+
+    <img
+      src="assets/images/logo.png"
+      alt="Elefante"
+      class="hero-logo"
+    >
+
+    <h1>
+      Una experiencia
+      <br>
+      <em>auténticamente italiana.</em>
+    </h1>
+
+    <p>
+      Descubre el placer de compartir buenos momentos,
+      disfrutar grandes sabores y vivir la esencia
+      de la cocina italiana.
+    </p>
+
+    <div class="hero-botones">
+
+      <a routerLink="/reservaciones" class="btn-dorado">
+        <i class="bi bi-calendar2-check"></i>
+        Reservar una mesa
+        <i class="bi bi-arrow-up-right"></i>
+      </a>
+
+      <a routerLink="/carta" class="btn-transparente">
+        Explorar nuestra carta
+        <i class="bi bi-arrow-right"></i>
+      </a>
+
+    </div>
+
+  </div>
+
+  <a
+    href="#nosotros"
+    class="hero-scroll"
+    aria-label="Conoce nuestro restaurante"
+  >
+    <span>DESCUBRE MÁS</span>
+    <i class="bi bi-chevron-down"></i>
+  </a>
+
+</section>
+
+
+<!-- =====================================
+     NUESTRA ESENCIA
+====================================== -->
+
+<section id="nosotros" class="nosotros seccion">
+
+  <div class="contenedor">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6">
+
+        <div class="imagen-editorial">
+
+          <img
+            src="assets/images/interior.png"
+            alt="Interior del restaurante Elefante"
+            loading="lazy"
+          >
+
+          <div class="imagen-marco"></div>
+
+          <div class="imagen-etiqueta">
+            <i class="bi bi-stars"></i>
+            La esencia de Italia
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="contenido-editorial">
+
+          <span class="subtitulo">
+            NUESTRA ESENCIA
+          </span>
+
+          <h2>
+            Más que un restaurante,
+            <em>una experiencia.</em>
+          </h2>
+
+          <div class="separador"></div>
+
+          <p>
+            En ELEFANTE creemos que la gastronomía
+            es una forma de compartir, conectar y
+            crear momentos inolvidables.
+          </p>
+
+          <p>
+            Nuestra propuesta reúne la esencia de
+            la cocina italiana con un ambiente
+            acogedor, donde cada detalle forma parte
+            de una experiencia especial.
+          </p>
+
+          <a routerLink="/carta" class="enlace-editorial">
+            Descubre nuestra cocina
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     CARACTERÍSTICAS DEL RESTAURANTE
+====================================== -->
+
+<section class="caracteristicas">
+
+  <div class="contenedor">
+
+    <div class="row g-4">
+
+      <div
+        class="col-md-4"
+        *ngFor="let elemento of caracteristicas"
+      >
+
+        <article class="caracteristica">
+
+          <div class="caracteristica-icono">
+            <i [ngClass]="['bi', elemento.icono]"></i>
+          </div>
+
+          <h3>{{ elemento.titulo }}</h3>
+
+          <p>{{ elemento.descripcion }}</p>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     EXPERIENCIA GASTRONÓMICA
+====================================== -->
+
+<section class="gastronomia seccion">
+
+  <div class="contenedor">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6 order-2 order-lg-1">
+
+        <div class="contenido-editorial">
+
+          <span class="subtitulo">
+            LA NOSTRA CUCINA
+          </span>
+
+          <h2>
+            Sabores que
+            <em>cuentan historias.</em>
+          </h2>
+
+          <div class="separador"></div>
+
+          <p>
+            Desde nuestras pastas y pizzas hasta
+            nuestras especialidades de tierra y mar,
+            cada platillo es una invitación a descubrir
+            la riqueza de la gastronomía italiana.
+          </p>
+
+          <div class="categorias-destacadas">
+
+            <span>
+              <i class="bi bi-check2"></i>
+              Antipasti
+            </span>
+
+            <span>
+              <i class="bi bi-check2"></i>
+              Risotto
+            </span>
+
+            <span>
+              <i class="bi bi-check2"></i>
+              Pasta
+            </span>
+
+            <span>
+              <i class="bi bi-check2"></i>
+              Pizza
+            </span>
+
+            <span>
+              <i class="bi bi-check2"></i>
+              Piatti Forti
+            </span>
+
+            <span>
+              <i class="bi bi-check2"></i>
+              Terra e Mare
+            </span>
+
+          </div>
+
+          <a routerLink="/carta" class="btn-oscuro">
+            Ver carta completa
+            <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 order-1 order-lg-2">
+
+        <div class="imagen-gastronomia">
+
+          <img
+            src="assets/images/lasagna.png"
+            alt="Especialidad gastronómica de Elefante"
+            loading="lazy"
+          >
+
+          <div class="gastronomia-etiqueta">
+            <span>FATTO CON</span>
+            <strong>Passione</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     GALERÍA
+====================================== -->
+
+<section class="galeria seccion">
+
+  <div class="contenedor">
+
+    <div class="encabezado-seccion">
+
+      <span class="subtitulo">
+        CONOCE ELEFANTE
+      </span>
+
+      <h2>
+        Momentos que
+        <em>se disfrutan.</em>
+      </h2>
+
+      <div class="separador"></div>
+
+      <p>
+        Descubre nuestros espacios y nuestra pasión
+        por la gastronomía.
+      </p>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div
+        class="col-md-4"
+        *ngFor="let foto of galeria"
+      >
+
+        <button
+          type="button"
+          class="galeria-card"
+          (click)="abrirImagen(foto.imagen)"
+          [attr.aria-label]="'Ampliar imagen: ' + foto.titulo"
+        >
+
+          <img
+            [src]="foto.imagen"
+            [alt]="foto.titulo"
+            loading="lazy"
+          >
+
+          <div class="galeria-overlay">
+
+            <i class="bi bi-arrows-fullscreen"></i>
+
+            <div>
+
+              <h3>{{ foto.titulo }}</h3>
+
+              <p>{{ foto.descripcion }}</p>
+
+            </div>
+
+          </div>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     VISUALIZADOR DE IMÁGENES
+====================================== -->
+
+<div
+  class="visor-imagen"
+  *ngIf="imagenSeleccionada"
+  (click)="cerrarImagen()"
+  (keydown.escape)="cerrarImagen()"
+  role="dialog"
+  aria-label="Fotografía del restaurante"
+>
+
+  <button
+    type="button"
+    class="visor-cerrar"
+    (click)="cerrarImagen()"
+    aria-label="Cerrar imagen"
+  >
+    <i class="bi bi-x-lg"></i>
+  </button>
+
+  <img
+    [src]="imagenSeleccionada"
+    alt="Fotografía ampliada de Elefante"
+    (click)="$event.stopPropagation()"
+  >
+
+</div>
+
+
+<!-- =====================================
+     RESERVACIONES
+====================================== -->
+
+<section class="reservaciones">
+
+  <div class="reservaciones-overlay"></div>
+
+  <div class="reservaciones-contenido">
+
+    <i class="bi bi-calendar2-heart icono-reserva"></i>
+
+    <span class="subtitulo">
+      TU MESA TE ESPERA
+    </span>
+
+    <h2>
+      Los mejores momentos
+      <br>
+      <em>se comparten.</em>
+    </h2>
+
+    <p>
+      Una cena especial, una celebración o simplemente
+      el placer de disfrutar. Haz de tu próxima visita
+      un momento inolvidable.
+    </p>
+
+    <a routerLink="/reservar" class="btn-dorado">
+
+      <i class="bi bi-calendar2-check"></i>
+
+      Reservar ahora
+
+      <i class="bi bi-arrow-up-right"></i>
+
+    </a>
+
+  </div>
+
+</section>

@@ -1,0 +1,1324 @@
+<section class="reservaciones">
+
+  <!-- ENCABEZADO -->
+
+  <header class="encabezado">
+
+    <span class="marca-reservaciones">
+      ELEFANTE CUCINA ITALIANA
+    </span>
+
+    <h1>Reserva tu mesa</h1>
+
+    <div class="linea-dorada"></div>
+
+    <p>
+      Una experiencia italiana que comienza
+      con un lugar especial.
+    </p>
+
+  </header>
+
+  <!-- INDICADOR DE PASOS -->
+
+  <div class="pasos">
+
+    <div
+      class="paso"
+      *ngFor="
+        let nombre of [
+          'Fecha',
+          'Salón',
+          'Mesa',
+          'Datos',
+          'Confirmación'
+        ];
+        let i = index
+      "
+      [class.activo]="paso >= i + 1"
+      [class.actual]="paso === i + 1">
+
+      <span class="numero-paso">
+
+        <i
+          *ngIf="paso > i + 1"
+          class="bi bi-check-lg">
+        </i>
+
+        <ng-container *ngIf="paso <= i + 1">
+          {{ i + 1 }}
+        </ng-container>
+
+      </span>
+
+      <span>{{ nombre }}</span>
+
+    </div>
+
+  </div>
+
+  <!-- MENSAJE DE ERROR -->
+
+  <div
+    class="mensaje-error"
+    *ngIf="error"
+    role="alert">
+
+    <i class="bi bi-exclamation-circle"></i>
+
+    {{ error }}
+
+  </div>
+
+  <!-- =====================================
+       PASO 1: FECHA Y HORARIO
+  ====================================== -->
+
+  <div class="panel" *ngIf="paso === 1">
+
+    <div class="titulo-seccion">
+
+      <span class="subtitulo">
+        TU EXPERIENCIA COMIENZA AQUÍ
+      </span>
+
+      <h2>Planea tu visita</h2>
+
+      <p>
+        Selecciona la fecha, el horario
+        y el número de invitados.
+      </p>
+
+    </div>
+
+    <div class="formulario">
+
+      <!-- FECHA -->
+
+      <div class="campo">
+
+        <label for="fecha">
+
+          <i class="bi bi-calendar3"></i>
+
+          Fecha
+
+        </label>
+
+        <input
+          id="fecha"
+          type="date"
+          [(ngModel)]="fecha"
+          [min]="fechaMinima">
+
+      </div>
+
+      <!-- HORARIO -->
+
+      <div class="campo">
+
+        <label for="hora">
+
+          <i class="bi bi-clock"></i>
+
+          Horario
+
+        </label>
+
+        <select id="hora" [(ngModel)]="hora">
+
+          <option value="">
+            Selecciona una hora
+          </option>
+
+          <option
+            *ngFor="let horario of horarios"
+            [value]="horario">
+
+            {{ horario }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- INVITADOS -->
+
+      <div class="campo">
+
+        <label for="personas">
+
+          <i class="bi bi-people"></i>
+
+          Invitados
+
+        </label>
+
+        <select
+          id="personas"
+          [(ngModel)]="personas">
+
+          <option
+            *ngFor="let n of [1,2,3,4,5,6,7,8]"
+            [ngValue]="n">
+
+            {{ n }}
+            {{ n === 1 ? 'persona' : 'personas' }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn-principal"
+      [disabled]="cargando"
+      (click)="continuar()">
+
+      {{
+        cargando
+          ? 'Cargando salones...'
+          : 'Elegir salón'
+      }}
+
+      <i class="bi bi-arrow-right"></i>
+
+    </button>
+
+    <!-- CANCELAR RESERVACIÓN EXISTENTE -->
+
+    <div class="gestionar-reserva-existente">
+
+      <i class="bi bi-calendar-check"></i>
+
+      <h3>¿Ya tienes una reservación?</h3>
+
+      <p>
+        Si tus planes cambiaron, puedes cancelar
+        tu reservación utilizando tu código
+        y el teléfono registrado.
+      </p>
+
+      <a routerLink="/cancelar-reservacion">
+
+        Cancelar mi reservación
+
+        <i class="bi bi-arrow-right"></i>
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       PASO 2: SELECCIONAR SALÓN
+  ====================================== -->
+
+  <div *ngIf="paso === 2">
+
+    <div class="titulo-seccion">
+
+      <span class="subtitulo">
+        DESCUBRE NUESTROS ESPACIOS
+      </span>
+
+      <h2>Elige tu espacio favorito</h2>
+
+      <p>
+        Encuentra el lugar perfecto
+        para disfrutar tu visita.
+      </p>
+
+    </div>
+
+    <div class="datos-visita">
+
+      <span>
+
+        <i class="bi bi-calendar3"></i>
+
+        {{ fecha | date:'dd/MM/yyyy' }}
+
+      </span>
+
+      <span>
+
+        <i class="bi bi-clock"></i>
+
+        {{ hora }}
+
+      </span>
+
+      <span>
+
+        <i class="bi bi-people"></i>
+
+        {{ personas }} personas
+
+      </span>
+
+    </div>
+
+    <!-- TARJETAS DE SALONES -->
+
+    <div class="salones-grid">
+
+      <article
+        class="salon-card"
+        *ngFor="let salon of salones">
+
+        <!-- FOTOGRAFÍA AMPLIABLE -->
+
+        <button
+          type="button"
+          class="salon-imagen"
+          [disabled]="cargando"
+          [attr.aria-label]="'Ampliar fotografía de ' + salon.nombre"
+          (click)="abrirVistaPrevia(salon)">
+
+          <img
+            *ngIf="
+              imagenDisponible(salon.imagen);
+              else sinFotoSalon
+            "
+            [src]="salon.imagen"
+            [alt]="salon.nombre"
+            loading="lazy"
+            (error)="errorImagen(salon.imagen)">
+
+          <ng-template #sinFotoSalon>
+
+            <div class="imagen-no-disponible">
+
+              <i class="bi bi-image"></i>
+
+              <span>Fotografía no disponible</span>
+
+            </div>
+
+          </ng-template>
+
+          <span class="etiqueta-foto">
+
+            <i class="bi bi-camera"></i>
+
+            {{ obtenerFotos(salon).length }} foto(s)
+
+          </span>
+
+          <span class="ampliar-foto">
+
+            <i class="bi bi-arrows-fullscreen"></i>
+
+          </span>
+
+        </button>
+
+        <!-- INFORMACIÓN DEL SALÓN -->
+
+        <div class="salon-contenido">
+
+          <span class="salon-categoria">
+            ELEFANTE CUCINA ITALIANA
+          </span>
+
+          <h3>{{ salon.nombre }}</h3>
+
+          <p>{{ salon.descripcion }}</p>
+
+          <button
+            type="button"
+            class="btn-principal"
+            [disabled]="cargando"
+            (click)="seleccionarSalon(salon)">
+
+            Seleccionar salón
+
+            <i class="bi bi-arrow-right"></i>
+
+          </button>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <!-- CARGANDO -->
+
+    <div
+      class="estado-carga"
+      *ngIf="cargando"
+      role="status">
+
+      <div class="spinner"></div>
+
+      <p>Consultando disponibilidad del salón...</p>
+
+    </div>
+
+    <p
+      class="texto-centro"
+      *ngIf="!cargando && salones.length === 0">
+
+      No hay salones disponibles.
+
+    </p>
+
+  </div>
+
+  <!-- =====================================
+       PASO 3: SELECCIONAR MESA EN 3D
+  ====================================== -->
+
+  <div class="panel" *ngIf="paso === 3">
+
+    <div class="titulo-seccion">
+
+      <span class="subtitulo">
+        TU LUGAR EN ELEFANTE
+      </span>
+
+      <h2>{{ salonSeleccionado?.nombre }}</h2>
+
+      <p>{{ salonSeleccionado?.descripcion }}</p>
+
+    </div>
+
+    <!-- FOTOGRAFÍAS DEL SALÓN -->
+
+    <div class="galeria">
+
+      <button
+        type="button"
+        class="foto-galeria"
+        *ngFor="
+          let foto of obtenerFotos(salonSeleccionado);
+          let i = index
+        "
+        [attr.aria-label]="'Ampliar fotografía ' + (i + 1)"
+        (click)="
+          salonSeleccionado &&
+          abrirVistaPrevia(salonSeleccionado, i)
+        ">
+
+        <img
+          *ngIf="
+            imagenDisponible(foto);
+            else sinFotoGaleria
+          "
+          [src]="foto"
+          [alt]="salonSeleccionado?.nombre || 'Salón'"
+          (error)="errorImagen(foto)">
+
+        <ng-template #sinFotoGaleria>
+
+          <div class="imagen-no-disponible">
+
+            <i class="bi bi-image"></i>
+
+            <span>Fotografía no disponible</span>
+
+          </div>
+
+        </ng-template>
+
+        <span class="ampliar-foto">
+
+          <i class="bi bi-arrows-fullscreen"></i>
+
+        </span>
+
+      </button>
+
+    </div>
+
+    <!-- DISPONIBILIDAD -->
+
+    <div class="disponibilidad">
+
+      <i class="bi bi-check-circle"></i>
+
+      {{ mesasDisponibles }} mesas disponibles
+      para {{ personas }} personas.
+
+    </div>
+
+    <div class="titulo-seccion">
+
+      <span class="subtitulo">
+        EXPERIENCIA INTERACTIVA
+      </span>
+
+      <h2>Selecciona tu mesa</h2>
+
+      <p>
+        Explora el espacio en 3D y toca
+        una de las mesas disponibles.
+      </p>
+
+    </div>
+
+    <!-- VISTA TRIDIMENSIONAL -->
+
+    <app-salon-tridimensional
+      *ngIf="salonSeleccionado"
+      [salon]="salonSeleccionado"
+      [mesas]="mesas"
+      [personas]="personas"
+      [mesaSeleccionada]="mesaSeleccionada"
+      (mesaElegida)="seleccionarMesa($event)">
+
+    </app-salon-tridimensional>
+
+    <!-- LISTADO DE MESAS -->
+
+    <div class="lista-mesas">
+
+      <h3>Mesas del salón</h3>
+
+      <div class="mesas-grid">
+
+        <button
+          type="button"
+          class="mesa-lista"
+          *ngFor="let mesa of mesas"
+          [class.seleccionada]="
+            mesaSeleccionada?.id === mesa.id
+          "
+          [class.no-disponible]="!mesa.disponible"
+          [disabled]="!mesa.disponible"
+          [attr.aria-pressed]="
+            mesaSeleccionada?.id === mesa.id
+          "
+          (click)="seleccionarMesa(mesa)">
+
+          <i class="bi bi-grid"></i>
+
+          <strong>Mesa {{ mesa.numero }}</strong>
+
+          <span>{{ mesa.capacidad }} personas</span>
+
+          <small>
+
+            {{
+              mesaSeleccionada?.id === mesa.id
+                ? 'Seleccionada'
+                : mesa.disponible
+                  ? 'Disponible'
+                  : mesa.capacidad < personas
+                    ? 'Capacidad insuficiente'
+                    : 'Reservada'
+            }}
+
+          </small>
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- SIN DISPONIBILIDAD -->
+
+    <div
+      class="mensaje-error"
+      *ngIf="mesasDisponibles === 0">
+
+      No hay mesas disponibles para este horario
+      y número de personas.
+
+      Puedes elegir otro salón u horario.
+
+    </div>
+
+    <!-- MESA SELECCIONADA -->
+
+    <div class="resumen" *ngIf="mesaSeleccionada">
+
+      <div class="resumen-icono">
+
+        <i class="bi bi-check-lg"></i>
+
+      </div>
+
+      <span class="subtitulo">
+        MESA SELECCIONADA
+      </span>
+
+      <h3>Mesa {{ mesaSeleccionada.numero }}</h3>
+
+      <div class="resumen-datos">
+
+        <p>
+
+          <i class="bi bi-geo-alt"></i>
+
+          {{ salonSeleccionado?.nombre }}
+
+        </p>
+
+        <p>
+
+          <i class="bi bi-calendar3"></i>
+
+          {{ fecha | date:'dd/MM/yyyy' }}
+
+        </p>
+
+        <p>
+
+          <i class="bi bi-clock"></i>
+
+          {{ hora }}
+
+        </p>
+
+        <p>
+
+          <i class="bi bi-people"></i>
+
+          {{ personas }} personas
+
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="btn-principal"
+        (click)="continuarDatos()">
+
+        Continuar reservación
+
+        <i class="bi bi-arrow-right"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       PASO 4: DATOS DEL CLIENTE
+  ====================================== -->
+
+  <div class="panel" *ngIf="paso === 4">
+
+    <div class="titulo-seccion">
+
+      <span class="subtitulo">
+        ESTÁS A UN PASO
+      </span>
+
+      <h2>Completa tu reservación</h2>
+
+      <p>
+        Introduce tus datos para confirmar
+        tu próxima visita a Elefante.
+      </p>
+
+    </div>
+
+    <!-- RESUMEN DE LA VISITA -->
+
+    <div class="resumen">
+
+      <span class="subtitulo">
+        RESUMEN DE TU VISITA
+      </span>
+
+      <h3>{{ salonSeleccionado?.nombre }}</h3>
+
+      <div class="resumen-datos">
+
+        <p>
+
+          <i class="bi bi-grid"></i>
+
+          Mesa {{ mesaSeleccionada?.numero }}
+
+        </p>
+
+        <p>
+
+          <i class="bi bi-calendar3"></i>
+
+          {{ fecha | date:'dd/MM/yyyy' }}
+
+        </p>
+
+        <p>
+
+          <i class="bi bi-clock"></i>
+
+          {{ hora }}
+
+        </p>
+
+        <p>
+
+          <i class="bi bi-people"></i>
+
+          {{ personas }} personas
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- FORMULARIO DEL CLIENTE -->
+
+    <form
+      class="formulario-cliente"
+      #formCliente="ngForm"
+      (ngSubmit)="confirmarReservacion()">
+
+      <h3>Datos de contacto</h3>
+
+      <p class="campos-obligatorios">
+        Los campos marcados con * son obligatorios.
+      </p>
+
+      <fieldset [disabled]="guardando">
+
+        <div class="campos-cliente">
+
+          <!-- NOMBRE -->
+
+          <div class="campo campo-completo">
+
+            <label for="nombre">
+
+              <i class="bi bi-person"></i>
+
+              Nombre completo *
+
+            </label>
+
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              [(ngModel)]="nombre"
+              placeholder="Escribe tu nombre completo"
+              autocomplete="name"
+              minlength="3"
+              maxlength="100"
+              required>
+
+          </div>
+
+          <!-- TELÉFONO -->
+
+          <div class="campo">
+
+            <label for="telefono">
+
+              <i class="bi bi-telephone"></i>
+
+              Teléfono *
+
+            </label>
+
+            <input
+              id="telefono"
+              name="telefono"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel-national"
+              [(ngModel)]="telefono"
+              placeholder="272 000 0000"
+              maxlength="15"
+              required>
+
+            <small>
+              Introduce un número de 10 dígitos.
+              Lo necesitarás si deseas cancelar
+              tu reservación.
+            </small>
+
+          </div>
+
+          <!-- CORREO ELECTRÓNICO -->
+
+          <div class="campo">
+
+            <label for="correo">
+
+              <i class="bi bi-envelope"></i>
+
+              Correo electrónico
+
+            </label>
+
+            <input
+              id="correo"
+              name="correo"
+              type="email"
+              autocomplete="email"
+              [(ngModel)]="correo"
+              placeholder="correo@ejemplo.com"
+              maxlength="254"
+              email>
+
+            <small>Opcional</small>
+
+          </div>
+
+          <!-- MOTIVO DE LA VISITA -->
+
+          <div class="campo campo-completo">
+
+            <label for="motivo">
+
+              <i class="bi bi-gift"></i>
+
+              Motivo de tu visita
+
+            </label>
+
+            <select
+              id="motivo"
+              name="motivo"
+              [(ngModel)]="motivo">
+
+              <option value="">
+                Seleccionar motivo (opcional)
+              </option>
+
+              <option
+                *ngFor="let opcion of motivos"
+                [value]="opcion">
+
+                {{ opcion }}
+
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- SOLICITUDES ESPECIALES -->
+
+          <div class="campo campo-completo">
+
+            <label for="solicitudes">
+
+              <i class="bi bi-chat-left-text"></i>
+
+              Solicitudes especiales
+
+            </label>
+
+            <textarea
+              id="solicitudes"
+              name="solicitudes"
+              [(ngModel)]="solicitudesEspeciales"
+              placeholder="Cuéntanos si tienes alguna solicitud especial para tu visita..."
+              maxlength="500"
+              rows="4">
+            </textarea>
+
+            <small class="contador-caracteres">
+
+              {{ solicitudesEspeciales.length }}/500
+
+            </small>
+
+          </div>
+
+        </div>
+
+        <!-- CONDICIONES DE RESERVACIÓN -->
+
+        <div class="politicas-reservacion">
+
+          <h4>
+
+            <i class="bi bi-info-circle"></i>
+
+            Condiciones de reservación
+
+          </h4>
+
+          <p>
+            La reservación corresponde a la fecha,
+            horario y número de invitados seleccionados.
+            La duración prevista es de dos horas.
+            Las solicitudes especiales están sujetas
+            a disponibilidad.
+          </p>
+
+          <p>
+            En caso de no poder asistir, puedes cancelar
+            tu reservación antes del horario seleccionado
+            utilizando tu código de cancelación y el
+            número de teléfono registrado.
+          </p>
+
+          <label class="aceptar-politicas">
+
+            <input
+              type="checkbox"
+              name="aceptaPoliticas"
+              [(ngModel)]="aceptaPoliticas"
+              required>
+
+            <span>
+              He leído y acepto las condiciones
+              de reservación.
+            </span>
+
+          </label>
+
+        </div>
+
+      </fieldset>
+
+      <!-- CONFIRMAR RESERVACIÓN -->
+
+      <button
+        type="submit"
+        class="btn-principal"
+        [disabled]="guardando || formCliente.invalid">
+
+        <span
+          *ngIf="guardando"
+          class="spinner-boton">
+        </span>
+
+        <i
+          *ngIf="!guardando"
+          class="bi bi-check-circle">
+        </i>
+
+        {{
+          guardando
+            ? 'Confirmando reservación...'
+            : 'Confirmar reservación'
+        }}
+
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- =====================================
+       PASO 5: CONFIRMACIÓN
+  ====================================== -->
+
+  <ng-container *ngIf="paso === 5">
+
+    <div
+      class="panel confirmacion-panel"
+      *ngIf="confirmacion as reserva">
+
+      <div class="confirmacion-icono">
+
+        <i class="bi bi-check-lg"></i>
+
+      </div>
+
+      <span class="subtitulo">
+        TE ESPERAMOS EN ELEFANTE
+      </span>
+
+      <h2>¡Reservación confirmada!</h2>
+
+      <p>
+        Gracias, {{ nombre }}.
+        Tu mesa ha sido reservada correctamente.
+      </p>
+
+      <!-- FOLIO DE RESERVACIÓN -->
+
+      <div class="folio-reservacion">
+
+        <span>FOLIO DE RESERVACIÓN</span>
+
+        <strong>{{ reserva.folio }}</strong>
+
+        <button
+          type="button"
+          class="btn-copiar"
+          (click)="copiarFolio()">
+
+          <i class="bi bi-copy"></i>
+
+          Copiar folio
+
+        </button>
+
+      </div>
+
+      <!-- NUEVO: CÓDIGO DE CANCELACIÓN -->
+
+      <div class="codigo-cancelacion">
+
+        <i class="bi bi-ticket-perforated"></i>
+
+        <span>CÓDIGO DE CANCELACIÓN</span>
+
+        <strong>
+
+          {{ reserva.folio.slice(-8).toUpperCase() }}
+
+        </strong>
+
+        <p>
+          Conserva este código de ocho caracteres.
+          Lo necesitarás junto con tu teléfono
+          si deseas cancelar tu reservación.
+        </p>
+
+      </div>
+
+      <!-- DETALLES DE LA RESERVACIÓN -->
+
+      <div class="resumen-datos">
+
+        <!-- CLIENTE -->
+
+        <p>
+
+          <i class="bi bi-person"></i>
+
+          {{ nombre }}
+
+        </p>
+
+        <!-- SALÓN -->
+
+        <p>
+
+          <i class="bi bi-geo-alt"></i>
+
+          {{ reserva.salon }}
+
+        </p>
+
+        <!-- MESA -->
+
+        <p>
+
+          <i class="bi bi-grid"></i>
+
+          Mesa {{ reserva.mesa }}
+
+        </p>
+
+        <!-- FECHA -->
+
+        <p>
+
+          <i class="bi bi-calendar3"></i>
+
+          {{ reserva.fecha | date:'dd/MM/yyyy' }}
+
+        </p>
+
+        <!-- HORA -->
+
+        <p>
+
+          <i class="bi bi-clock"></i>
+
+          {{ reserva.hora | slice:0:5 }}
+
+        </p>
+
+        <!-- INVITADOS -->
+
+        <p>
+
+          <i class="bi bi-people"></i>
+
+          {{ reserva.personas }} personas
+
+        </p>
+
+      </div>
+
+      <!-- ESTADO -->
+
+      <div class="estado-confirmado">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        Reservación confirmada
+
+      </div>
+
+      <p class="nota-reservacion">
+
+        Conserva tu folio de reservación
+        para presentarlo durante tu visita.
+
+        Te recomendamos guardar una captura
+        de pantalla de esta confirmación.
+
+      </p>
+
+      <!-- NUEVA RESERVACIÓN -->
+
+      <button
+        type="button"
+        class="btn-principal"
+        (click)="nuevaReservacion()">
+
+        Realizar otra reservación
+
+        <i class="bi bi-arrow-right"></i>
+
+      </button>
+
+      <!-- NUEVO: ACCESO A CANCELACIÓN -->
+
+      <div class="gestionar-reserva-existente">
+
+        <i class="bi bi-calendar-x"></i>
+
+        <h3>¿Cambió tu plan?</h3>
+
+        <p>
+          Puedes cancelar tu reservación utilizando
+          el código que aparece en esta confirmación
+          y tu número de teléfono.
+        </p>
+
+        <a routerLink="/cancelar-reservacion">
+
+          Cancelar mi reservación
+
+          <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+      </div>
+
+      <p class="despedida">
+
+        ¡Buon appetito!
+
+      </p>
+
+    </div>
+
+  </ng-container>
+
+  <!-- BOTÓN REGRESAR -->
+
+  <button
+    type="button"
+    *ngIf="paso > 1 && paso < 5 && !guardando"
+    class="btn-regresar"
+    (click)="regresar()">
+
+    <i class="bi bi-arrow-left"></i>
+
+    Regresar
+
+  </button>
+
+  <!-- =====================================
+       MODAL DE FOTOGRAFÍAS
+  ====================================== -->
+
+  <div
+    class="vista-overlay"
+    *ngIf="vistaPrevia as salon"
+    (click)="cerrarVistaPrevia()"
+    (keydown.escape)="cerrarVistaPrevia()">
+
+    <div
+      class="vista-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-vista"
+      (click)="$event.stopPropagation()">
+
+      <div class="vista-galeria">
+
+        <img
+          *ngIf="
+            fotosVistaPrevia.length > 0 &&
+            imagenDisponible(fotosVistaPrevia[fotoActual]);
+            else sinFotoVista
+          "
+          [src]="fotosVistaPrevia[fotoActual]"
+          [alt]="salon.nombre"
+          (error)="errorImagen(fotosVistaPrevia[fotoActual])">
+
+        <ng-template #sinFotoVista>
+
+          <div class="imagen-no-disponible">
+
+            <i class="bi bi-image"></i>
+
+            <span>Fotografía no disponible</span>
+
+          </div>
+
+        </ng-template>
+
+        <!-- CERRAR MODAL -->
+
+        <button
+          type="button"
+          class="cerrar-vista"
+          aria-label="Cerrar vista previa"
+          (click)="cerrarVistaPrevia()">
+
+          ×
+
+        </button>
+
+        <!-- NAVEGACIÓN DE FOTOGRAFÍAS -->
+
+        <ng-container *ngIf="fotosVistaPrevia.length > 1">
+
+          <button
+            type="button"
+            class="control-foto anterior"
+            aria-label="Fotografía anterior"
+            (click)="anteriorFoto()">
+
+            ‹
+
+          </button>
+
+          <button
+            type="button"
+            class="control-foto siguiente"
+            aria-label="Siguiente fotografía"
+            (click)="siguienteFoto()">
+
+            ›
+
+          </button>
+
+          <div class="contador-fotos">
+
+            {{ fotoActual + 1 }} /
+            {{ fotosVistaPrevia.length }}
+
+          </div>
+
+        </ng-container>
+
+      </div>
+
+      <!-- MINIATURAS -->
+
+      <div
+        class="miniaturas"
+        *ngIf="fotosVistaPrevia.length > 1">
+
+        <button
+          type="button"
+          *ngFor="
+            let foto of fotosVistaPrevia;
+            let i = index
+          "
+          [class.miniatura-activa]="fotoActual === i"
+          [attr.aria-label]="'Ver fotografía ' + (i + 1)"
+          (click)="seleccionarFoto(i)">
+
+          <img
+            *ngIf="imagenDisponible(foto)"
+            [src]="foto"
+            [alt]="'Fotografía ' + (i + 1)"
+            (error)="errorImagen(foto)">
+
+          <i
+            *ngIf="!imagenDisponible(foto)"
+            class="bi bi-image">
+          </i>
+
+        </button>
+
+      </div>
+
+      <!-- INFORMACIÓN DEL SALÓN -->
+
+      <div class="vista-informacion">
+
+        <span class="subtitulo">
+          DESCUBRE ELEFANTE
+        </span>
+
+        <h2 id="titulo-vista">
+
+          {{ salon.nombre }}
+
+        </h2>
+
+        <p>{{ salon.descripcion }}</p>
+
+        <div class="vista-detalles">
+
+          <span>
+
+            <i class="bi bi-people"></i>
+
+            {{ personas }} personas
+
+          </span>
+
+          <span>
+
+            <i class="bi bi-calendar3"></i>
+
+            {{ fecha | date:'dd/MM/yyyy' }}
+
+          </span>
+
+          <span>
+
+            <i class="bi bi-clock"></i>
+
+            {{ hora }}
+
+          </span>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-principal"
+          *ngIf="paso === 2"
+          [disabled]="cargando"
+          (click)="reservarDesdeVistaPrevia()">
+
+          Seleccionar salón
+
+          <i class="bi bi-arrow-right"></i>
+
+        </button>
+
+        <button
+          type="button"
+          class="btn-principal"
+          *ngIf="paso === 3"
+          (click)="cerrarVistaPrevia()">
+
+          Volver a las mesas
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

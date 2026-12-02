@@ -1,0 +1,842 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+
+  --nav-dorado: #b49a62;
+  --nav-negro: #222421;
+  --nav-marfil: #f6f3ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   BARRA PRINCIPAL
+========================================= */
+
+.elefante-navbar {
+  position: relative;
+  width: 100%;
+  z-index: 1102;
+
+  background: var(--nav-negro);
+  color: var(--nav-marfil);
+
+  border-bottom: 1px solid rgba(180, 154, 98, 0.25);
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.navbar-scroll {
+  background: rgba(34, 36, 33, 0.98);
+  backdrop-filter: blur(15px);
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.navbar-contenedor {
+  max-width: 1600px;
+  min-height: 135px;
+
+  margin: auto;
+  padding: 12px 4%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  transition: min-height 0.3s ease;
+}
+
+.navbar-scroll .navbar-contenedor {
+  min-height: 105px;
+}
+
+/* =========================================
+   IDENTIDAD DEL RESTAURANTE
+========================================= */
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  min-width: 0;
+
+  color: var(--nav-marfil);
+  text-decoration: none;
+}
+
+.marca:hover {
+  color: var(--nav-marfil);
+}
+
+/* LOGOTIPO */
+
+.logo {
+  width: 105px;
+  height: 105px;
+
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+
+  display: block;
+  flex-shrink: 0;
+
+  background: var(--nav-negro);
+  border: 2px solid var(--nav-dorado);
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    transform 0.3s ease;
+}
+
+.marca:hover .logo {
+  transform: scale(1.04);
+}
+
+.navbar-scroll .logo {
+  width: 80px;
+  height: 80px;
+}
+
+/* NOMBRE DEL RESTAURANTE */
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.marca-nombre {
+  font-family: var(--font-titulos, Georgia, serif);
+
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  line-height: 1.1;
+
+  color: var(--nav-marfil);
+}
+
+.marca-descripcion {
+  margin-top: 8px;
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 4px;
+
+  color: var(--nav-dorado);
+}
+
+/* =========================================
+   NAVEGACIÓN PRINCIPAL
+========================================= */
+
+.navegacion {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.enlace {
+  position: relative;
+  padding: 12px 0;
+
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  color: var(--nav-marfil);
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.enlace::after {
+  content: '';
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--nav-dorado);
+
+  transition: width 0.3s ease;
+}
+
+.enlace:hover,
+.enlace-activo {
+  color: var(--nav-dorado);
+}
+
+.enlace:hover::after,
+.enlace-activo::after {
+  width: 100%;
+}
+
+/* =========================================
+   BOTÓN RESERVAR MESA
+========================================= */
+
+.boton-reservar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 13px 18px;
+
+  border: 1px solid var(--nav-dorado);
+  border-radius: 4px;
+
+  background: var(--nav-dorado);
+  color: var(--nav-negro);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.boton-reservar:hover,
+.reservar-activo {
+  background: transparent;
+  color: var(--nav-dorado);
+}
+
+.boton-reservar:hover {
+  transform: translateY(-2px);
+}
+
+.boton-reservar i {
+  font-size: 16px;
+}
+
+.flecha {
+  font-size: 12px !important;
+}
+
+/* =========================================
+   SEPARADOR ADMINISTRATIVO
+========================================= */
+
+.separador-personal {
+  width: 1px;
+  height: 65px;
+
+  background: rgba(180, 154, 98, 0.25);
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   ACCESO DEL PERSONAL
+========================================= */
+
+.acceso-personal {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+
+  width: 175px;
+  flex-shrink: 0;
+}
+
+.personal-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  color: var(--nav-dorado);
+
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.personal-encabezado i {
+  font-size: 12px;
+}
+
+.btn-iniciar-sesion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+
+  border: 1px solid var(--nav-dorado);
+  border-radius: 4px;
+
+  background: transparent;
+  color: var(--nav-dorado);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.btn-iniciar-sesion i {
+  font-size: 17px;
+}
+
+.btn-iniciar-sesion:hover {
+  background: var(--nav-dorado);
+  color: var(--nav-negro);
+}
+
+.flecha-sesion {
+  font-size: 12px !important;
+}
+
+.aviso-personal {
+  margin: 0;
+
+  color: #b5b4aa;
+
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ELEMENTOS EXCLUSIVOS DEL MÓVIL
+========================================= */
+
+.boton-menu,
+.menu-overlay,
+.encabezado-movil,
+.icono-movil,
+.flecha-movil,
+.pie-menu-movil {
+  display: none;
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--nav-dorado);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   COMPUTADORAS MEDIANAS
+========================================= */
+
+@media (max-width: 1350px) {
+
+  .navbar-contenedor {
+    padding: 12px 3%;
+    gap: 18px;
+  }
+
+  .navegacion {
+    gap: 17px;
+  }
+
+  .marca {
+    gap: 12px;
+  }
+
+  .marca-nombre {
+    font-size: 29px;
+    letter-spacing: 4px;
+  }
+
+  .marca-descripcion {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .acceso-personal {
+    width: 155px;
+  }
+
+  .boton-reservar {
+    padding: 12px 14px;
+    font-size: 10px;
+  }
+
+}
+
+/* =========================================
+   TABLETS Y CELULARES
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .navbar-contenedor {
+    min-height: 95px;
+
+    padding: 10px 5%;
+    padding-left: max(5%, env(safe-area-inset-left));
+    padding-right: max(5%, env(safe-area-inset-right));
+
+    gap: 12px;
+  }
+
+  .navbar-scroll .navbar-contenedor {
+    min-height: 80px;
+  }
+
+  .logo {
+    width: 70px;
+    height: 70px;
+  }
+
+  .navbar-scroll .logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .marca {
+    gap: 12px;
+  }
+
+  .marca-nombre {
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+
+  .marca-descripcion {
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-top: 5px;
+  }
+
+  /* BOTÓN HAMBURGUESA */
+
+  .boton-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    background: transparent;
+
+    border: 1px solid rgba(180, 154, 98, 0.5);
+    border-radius: 6px;
+
+    color: var(--nav-dorado);
+    font-size: 24px;
+
+    cursor: pointer;
+  }
+
+  /* MENÚ DESPLEGABLE */
+
+  .navegacion {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+
+    max-height: calc(100vh - 95px);
+    max-height: calc(100dvh - 95px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 24px 25px 30px;
+
+    padding-bottom: max(
+      30px,
+      env(safe-area-inset-bottom)
+    );
+
+    background: #222421;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 12px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-10px);
+
+    border-bottom: 1px solid var(--nav-dorado);
+
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .navbar-scroll .navegacion {
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+  }
+
+  .navegacion.menu-abierto {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* ENCABEZADO DEL MENÚ */
+
+  .encabezado-movil {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .encabezado-movil span {
+    color: var(--nav-dorado);
+
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .encabezado-movil h2 {
+    margin: 8px 0 0;
+
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 400;
+
+    color: var(--nav-marfil);
+  }
+
+  /* ENLACES MÓVILES */
+
+  .enlace {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 52px;
+    padding: 13px 15px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .enlace::after {
+    display: none;
+  }
+
+  .enlace-activo {
+    border-color: rgba(180, 154, 98, 0.5);
+    background: rgba(180, 154, 98, 0.08);
+  }
+
+  .icono-movil {
+    display: block;
+    color: var(--nav-dorado);
+    font-size: 19px;
+  }
+
+  .flecha-movil {
+    display: block;
+    margin-left: auto;
+
+    color: #96968b;
+    font-size: 12px;
+  }
+
+  /* RESERVACIÓN */
+
+  .boton-reservar {
+    width: 100%;
+    min-height: 54px;
+
+    padding: 15px;
+    margin-top: 4px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+  }
+
+  /* SEPARADOR */
+
+  .separador-personal {
+    width: 100%;
+    height: 1px;
+
+    margin: 8px 0;
+  }
+
+  /* ACCESO ADMINISTRATIVO */
+
+  .acceso-personal {
+    width: 100%;
+    padding: 16px;
+
+    gap: 12px;
+
+    background: rgba(180, 154, 98, 0.055);
+
+    border: 1px solid rgba(180, 154, 98, 0.2);
+    border-radius: 10px;
+  }
+
+  .personal-encabezado {
+    justify-content: flex-start;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .personal-encabezado i {
+    font-size: 16px;
+  }
+
+  .btn-iniciar-sesion {
+    min-height: 50px;
+    padding: 12px 16px;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+  }
+
+  .btn-iniciar-sesion i {
+    font-size: 19px;
+  }
+
+  .flecha-sesion {
+    margin-left: auto;
+  }
+
+  .aviso-personal {
+    text-align: left;
+
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  /* PIE DEL MENÚ */
+
+  .pie-menu-movil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 10px;
+  }
+
+  .pie-menu-movil span {
+    color: var(--nav-dorado);
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 5px;
+  }
+
+  .pie-menu-movil small {
+    color: #96968b;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* FONDO OSCURO */
+
+  .menu-overlay {
+    display: block;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    z-index: 1101;
+  }
+
+}
+
+/* =========================================
+   IPHONE Y CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 480px) {
+
+  .navbar-contenedor {
+    min-height: 80px;
+    padding: 10px 16px;
+    gap: 10px;
+  }
+
+  .navbar-scroll .navbar-contenedor {
+    min-height: 70px;
+  }
+
+  .logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .navbar-scroll .logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .marca {
+    gap: 10px;
+  }
+
+  .marca-nombre {
+    font-size: clamp(19px, 5.8vw, 26px);
+    letter-spacing: 2px;
+  }
+
+  .marca-descripcion {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .boton-menu {
+    width: 44px;
+    height: 44px;
+    font-size: 23px;
+  }
+
+  .navegacion {
+    padding: 20px 18px 25px;
+
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+
+    gap: 10px;
+  }
+
+  .navbar-scroll .navegacion {
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+  }
+
+  .encabezado-movil h2 {
+    font-size: 21px;
+  }
+
+  .acceso-personal {
+    padding: 14px;
+  }
+
+}
+
+/* =========================================
+   PANTALLAS DE 320 A 375 PX
+========================================= */
+
+@media (max-width: 375px) {
+
+  .navbar-contenedor {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .marca {
+    gap: 8px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .marca-nombre {
+    font-size: 20px;
+    letter-spacing: 1.5px;
+  }
+
+  .marca-descripcion {
+    font-size: 6px;
+    letter-spacing: 1.5px;
+  }
+
+  .navegacion {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .encabezado-movil h2 {
+    font-size: 19px;
+  }
+
+  .aviso-personal {
+    font-size: 10px;
+  }
+
+}
+
+/* =========================================
+   ACCESIBILIDAD Y ANIMACIONES
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+}

@@ -1,0 +1,546 @@
+:host {
+  display: block;
+}
+
+/* =========================================
+   FOOTER PRINCIPAL
+========================================= */
+
+.elefante-footer {
+  position: relative;
+
+  background: #222421;
+  color: var(--marfil);
+
+  overflow: hidden;
+}
+
+.footer-linea {
+  width: 100%;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--dorado),
+    transparent
+  );
+}
+
+.footer-contenedor {
+  width: 90%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 75px 0 45px;
+}
+
+/* =========================================
+   IDENTIDAD DEL RESTAURANTE
+========================================= */
+
+.footer-identidad {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-bottom: 25px;
+
+  color: var(--marfil);
+  text-decoration: none;
+}
+
+.footer-logo {
+  width: 95px;
+  height: 95px;
+
+  border-radius: 50%;
+  border: 2px solid var(--dorado);
+
+  object-fit: cover;
+  object-position: center;
+
+  flex-shrink: 0;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.footer-identidad:hover .footer-logo {
+  transform: scale(1.05);
+
+  box-shadow:
+    0 0 20px rgba(180, 154, 98, 0.25);
+}
+
+.footer-identidad h2 {
+  margin: 0;
+
+  font-family: var(--font-titulos);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 4px;
+
+  color: var(--marfil);
+}
+
+.footer-identidad span {
+  display: block;
+
+  margin-top: 7px;
+
+  color: var(--dorado);
+
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.footer-descripcion {
+  max-width: 350px;
+
+  margin-bottom: 25px;
+
+  color: #c0beb6;
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   REDES SOCIALES
+========================================= */
+
+.redes-sociales {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.redes-sociales a {
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(180, 154, 98, 0.4);
+  border-radius: 50%;
+
+  color: var(--dorado);
+  text-decoration: none;
+
+  font-size: 17px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.redes-sociales a:hover {
+  background: var(--dorado);
+  color: var(--negro);
+
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   TÍTULOS
+========================================= */
+
+.footer-titulo {
+  margin-bottom: 15px;
+
+  font-family: var(--font-titulos);
+  font-size: 28px;
+  font-weight: 500;
+
+  color: var(--marfil);
+}
+
+.footer-separador {
+  width: 40px;
+  height: 1px;
+
+  margin-bottom: 25px;
+
+  background: var(--dorado);
+}
+
+/* =========================================
+   ENLACES DE NAVEGACIÓN
+========================================= */
+
+.footer-enlaces {
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+}
+
+.footer-enlaces li {
+  margin-bottom: 18px;
+}
+
+.footer-enlaces a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #c0beb6;
+
+  font-size: 13px;
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.footer-enlaces a i {
+  color: var(--dorado);
+
+  font-size: 10px;
+}
+
+.footer-enlaces a:hover {
+  color: var(--dorado);
+
+  transform: translateX(5px);
+}
+
+/* =========================================
+   CONTACTO
+========================================= */
+
+.footer-contacto {
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+}
+
+.footer-contacto li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+
+  margin-bottom: 20px;
+
+  color: #c0beb6;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.footer-contacto i {
+  color: var(--dorado);
+
+  font-size: 18px;
+}
+
+.footer-contacto a {
+  color: #c0beb6;
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+
+  transition: color 0.3s ease;
+}
+
+.footer-contacto a:hover {
+  color: var(--dorado);
+}
+
+/* =========================================
+   BOTÓN DE RESERVACIÓN
+========================================= */
+
+.footer-reservar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-top: 10px;
+  padding: 14px 18px;
+
+  border: 1px solid var(--dorado);
+
+  color: var(--dorado);
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.footer-reservar:hover {
+  background: var(--dorado);
+  color: var(--negro);
+
+  transform: translateY(-3px);
+}
+
+.footer-reservar i {
+  font-size: 14px;
+}
+
+/* =========================================
+   HORARIOS
+========================================= */
+
+.footer-horarios {
+  display: flex;
+  flex-direction: column;
+}
+
+.horario {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  padding: 0 0 15px;
+  margin-bottom: 15px;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.08);
+}
+
+.horario:last-child {
+  border-bottom: none;
+}
+
+.horario-dia {
+  color: var(--marfil);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.horario-hora {
+  color: #c0beb6;
+
+  font-size: 12px;
+}
+
+/* =========================================
+   FRASE DECORATIVA
+========================================= */
+
+.footer-frase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  padding: 15px 20px 40px;
+
+  color: var(--dorado);
+}
+
+.footer-frase span:not(.frase-linea) {
+  font-family: var(--font-titulos);
+  font-size: 25px;
+  font-style: italic;
+}
+
+.footer-frase i {
+  font-size: 15px;
+}
+
+.frase-linea {
+  width: 80px;
+  height: 1px;
+
+  background: rgba(180, 154, 98, 0.4);
+}
+
+/* =========================================
+   FOOTER INFERIOR
+========================================= */
+
+.footer-inferior {
+  background: #191b18;
+
+  border-top:
+    1px solid rgba(180, 154, 98, 0.15);
+}
+
+.footer-inferior-contenedor {
+  width: 90%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 20px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-inferior p {
+  margin: 0;
+
+  color: #a8a69f;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.footer-creditos {
+  color: #a8a69f;
+
+  font-size: 11px;
+  text-align: center;
+}
+
+/* =========================================
+   BOTÓN REGRESAR ARRIBA
+========================================= */
+
+.boton-arriba {
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--dorado);
+
+  background: transparent;
+  color: var(--dorado);
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.boton-arriba:hover {
+  background: var(--dorado);
+  color: var(--negro);
+
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 991px) {
+
+  .footer-contenedor {
+    padding: 60px 0 35px;
+  }
+
+  .footer-descripcion {
+    max-width: 100%;
+  }
+
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 767px) {
+
+  .footer-contenedor {
+    padding: 45px 0 25px;
+  }
+
+  .footer-marca {
+    text-align: center;
+  }
+
+  .footer-identidad {
+    justify-content: center;
+  }
+
+  .footer-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .footer-identidad h2 {
+    font-size: 30px;
+  }
+
+  .footer-identidad span {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .footer-descripcion {
+    font-size: 12px;
+  }
+
+  .redes-sociales {
+    justify-content: center;
+  }
+
+  .footer-titulo {
+    font-size: 25px;
+  }
+
+  .footer-frase {
+    gap: 12px;
+
+    padding: 15px 10px 30px;
+  }
+
+  .footer-frase span:not(.frase-linea) {
+    font-size: 22px;
+  }
+
+  .frase-linea {
+    width: 35px;
+  }
+
+  .footer-inferior-contenedor {
+    flex-direction: column;
+
+    text-align: center;
+    gap: 15px;
+  }
+
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+}

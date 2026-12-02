@@ -1,0 +1,306 @@
+<section class="cancelacion-pagina">
+
+  <div class="cancelacion-contenedor">
+
+    <!-- ENCABEZADO -->
+
+    <header class="cancelacion-header">
+
+      <span class="marca">
+        ELEFANTE
+      </span>
+
+      <span class="submarca">
+        CUCINA ITALIANA
+      </span>
+
+      <div class="linea-dorada"></div>
+
+      <span class="etiqueta">
+        GESTIONA TU VISITA
+      </span>
+
+      <h1>Cancelar reservación</h1>
+
+      <p>
+        Sabemos que los planes pueden cambiar.
+        Gestiona tu reservación de manera sencilla.
+      </p>
+
+    </header>
+
+    <!-- FORMULARIO -->
+
+    <div
+      *ngIf="!cancelada"
+      class="cancelacion-tarjeta">
+
+      <div class="icono-principal">
+
+        <i class="bi bi-calendar-x"></i>
+
+      </div>
+
+      <h2>Datos de tu reservación</h2>
+
+      <p class="descripcion">
+        Introduce los últimos 8 caracteres de tu folio
+        y el teléfono que registraste al reservar.
+      </p>
+
+      <form
+        (ngSubmit)="solicitarCancelacion()"
+        #formulario="ngForm">
+
+        <!-- CÓDIGO -->
+
+        <div class="campo">
+
+          <label for="codigo">
+
+            Código de cancelación
+
+          </label>
+
+          <div class="input-contenedor">
+
+            <i class="bi bi-ticket-perforated"></i>
+
+            <input
+              id="codigo"
+              name="codigo"
+              type="text"
+              placeholder="Ej. 55440000"
+              maxlength="8"
+              minlength="8"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              [(ngModel)]="codigo"
+              (ngModelChange)="formatearCodigo()"
+              [disabled]="cargando"
+              required>
+
+          </div>
+
+          <small>
+            Últimos 8 caracteres de tu folio.
+            Pueden incluir números y letras.
+          </small>
+
+        </div>
+
+        <!-- TELÉFONO -->
+
+        <div class="campo">
+
+          <label for="telefono">
+
+            Teléfono registrado
+
+          </label>
+
+          <div class="input-contenedor">
+
+            <i class="bi bi-telephone"></i>
+
+            <input
+              id="telefono"
+              name="telefono"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel-national"
+              placeholder="10 dígitos"
+              maxlength="10"
+              [(ngModel)]="telefono"
+              (ngModelChange)="formatearTelefono()"
+              [disabled]="cargando"
+              required>
+
+          </div>
+
+          <small>
+            Utiliza el mismo teléfono de tu reservación.
+          </small>
+
+        </div>
+
+        <!-- ERROR -->
+
+        <div
+          *ngIf="error"
+          class="mensaje-error"
+          role="alert">
+
+          <i class="bi bi-exclamation-circle"></i>
+
+          <span>{{ error }}</span>
+
+        </div>
+
+        <!-- AVISO -->
+
+        <div class="aviso">
+
+          <i class="bi bi-info-circle"></i>
+
+          <p>
+            Una vez cancelada, tu mesa volverá a estar
+            disponible para otros clientes.
+            Esta acción no se puede deshacer.
+          </p>
+
+        </div>
+
+        <button
+          type="submit"
+          class="btn-cancelar"
+          [disabled]="!formularioValido || cargando">
+
+          <i class="bi bi-calendar-x"></i>
+
+          Cancelar reservación
+
+        </button>
+
+      </form>
+
+      <a
+        routerLink="/reservaciones"
+        class="btn-regresar">
+
+        <i class="bi bi-arrow-left"></i>
+
+        Regresar a reservaciones
+
+      </a>
+
+    </div>
+
+    <!-- CANCELACIÓN EXITOSA -->
+
+    <div
+      *ngIf="cancelada"
+      class="cancelacion-tarjeta resultado-exitoso"
+      role="status">
+
+      <div class="icono-exito">
+
+        <i class="bi bi-check-lg"></i>
+
+      </div>
+
+      <span class="etiqueta">
+
+        CANCELACIÓN CONFIRMADA
+
+      </span>
+
+      <h2>Reservación cancelada</h2>
+
+      <p>{{ mensaje }}</p>
+
+      <p class="despedida">
+        Esperamos recibirte pronto en
+        ELEFANTE Cucina Italiana.
+      </p>
+
+      <a
+        routerLink="/reservaciones"
+        class="btn-principal">
+
+        Realizar una nueva reservación
+
+      </a>
+
+      <a
+        routerLink="/"
+        class="btn-regresar">
+
+        Volver al inicio
+
+      </a>
+
+    </div>
+
+    <div class="cancelacion-footer">
+
+      <i class="bi bi-shield-check"></i>
+
+      Tus datos se utilizan para verificar tu reservación.
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONFIRMACIÓN DE CANCELACIÓN -->
+
+<div
+  *ngIf="confirmarCancelacion"
+  class="modal-fondo"
+  (click)="cerrarConfirmacion()">
+
+  <div
+    class="modal-confirmacion"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-confirmacion"
+    (click)="$event.stopPropagation()">
+
+    <div class="modal-icono">
+
+      <i class="bi bi-exclamation-lg"></i>
+
+    </div>
+
+    <h2 id="titulo-confirmacion">
+      ¿Cancelar reservación?
+    </h2>
+
+    <p>
+      Tu reservación será cancelada y perderás
+      la mesa seleccionada.
+    </p>
+
+    <div class="modal-codigo">
+
+      Código de cancelación
+
+      <strong>{{ codigo }}</strong>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn-cancelar"
+      (click)="cancelarReservacion()"
+      [disabled]="cargando">
+
+      <span
+        *ngIf="cargando"
+        class="spinner">
+      </span>
+
+      {{
+        cargando
+          ? 'Cancelando reservación...'
+          : 'Sí, cancelar reservación'
+      }}
+
+    </button>
+
+    <button
+      type="button"
+      class="btn-conservar"
+      (click)="cerrarConfirmacion()"
+      [disabled]="cargando">
+
+      Conservar mi reservación
+
+    </button>
+
+  </div>
+
+</div>

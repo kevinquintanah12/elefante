@@ -1,0 +1,176 @@
+<!-- FONDO DEL MENÚ MÓVIL -->
+
+<div
+  *ngIf="menuAbierto"
+  class="menu-overlay"
+  (click)="cerrarMenu()"
+  aria-hidden="true">
+</div>
+
+<!-- NAVBAR -->
+
+<header
+  class="elefante-navbar"
+  [class.navbar-scroll]="scrollActivo">
+
+  <div class="navbar-contenedor">
+
+    <!-- LOGOTIPO -->
+
+    <a
+      routerLink="/"
+      class="marca"
+      (click)="cerrarMenu()">
+
+      <img
+        src="/assets/images/logo.png"
+        alt="Logotipo de Elefante"
+        class="logo">
+
+      <div class="marca-texto">
+
+        <span class="marca-nombre">
+          ELEFANTE
+        </span>
+
+        <span class="marca-descripcion">
+          CUCINA ITALIANA
+        </span>
+
+      </div>
+
+    </a>
+
+    <!-- BOTÓN MENÚ MÓVIL -->
+
+    <button
+      type="button"
+      class="boton-menu"
+      (click)="alternarMenu()"
+      [attr.aria-expanded]="menuAbierto"
+      aria-controls="navegacion-principal"
+      [attr.aria-label]="
+        menuAbierto
+          ? 'Cerrar menú'
+          : 'Abrir menú'
+      ">
+
+      <i
+        class="bi"
+        [class.bi-list]="!menuAbierto"
+        [class.bi-x-lg]="menuAbierto">
+      </i>
+
+    </button>
+
+    <!-- NAVEGACIÓN -->
+
+    <nav
+      id="navegacion-principal"
+      class="navegacion"
+      [class.menu-abierto]="menuAbierto"
+      aria-label="Navegación principal">
+
+      <!-- ENCABEZADO MÓVIL -->
+
+      <div class="encabezado-movil">
+
+        <span>BIENVENIDO A ELEFANTE</span>
+
+        <h2>Explora nuestro restaurante</h2>
+
+      </div>
+
+      <!-- ENLACES PÚBLICOS -->
+
+      <a
+        *ngFor="let enlace of enlaces"
+        [routerLink]="enlace.ruta"
+        routerLinkActive="enlace-activo"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="enlace"
+        (click)="cerrarMenu()">
+
+        <i
+          class="bi icono-movil"
+          [ngClass]="enlace.icono">
+        </i>
+
+        <span>{{ enlace.nombre }}</span>
+
+        <i class="bi bi-chevron-right flecha-movil"></i>
+
+      </a>
+
+      <!-- RESERVAR MESA -->
+
+      <a
+        routerLink="/reservaciones"
+        routerLinkActive="reservar-activo"
+        class="boton-reservar"
+        (click)="cerrarMenu()">
+
+        <i class="bi bi-calendar-check"></i>
+
+        <span>Reservar mesa</span>
+
+        <i class="bi bi-arrow-up-right flecha"></i>
+
+      </a>
+
+      <!-- SEPARADOR -->
+
+      <div class="separador-personal"></div>
+
+      <!-- ACCESO ADMINISTRATIVO -->
+
+      <div class="acceso-personal">
+
+        <div class="personal-encabezado">
+
+          <i class="bi bi-shield-lock"></i>
+
+          <span>ACCESO DEL PERSONAL</span>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-iniciar-sesion"
+          aria-describedby="aviso-personal"
+          (click)="iniciarSesion()">
+
+          <i class="bi bi-person-circle"></i>
+
+          <span>Iniciar sesión</span>
+
+          <i class="bi bi-arrow-right flecha-sesion"></i>
+
+        </button>
+
+        <p
+          id="aviso-personal"
+          class="aviso-personal">
+
+          Acceso exclusivo para empleados
+          y administradores.
+
+        </p>
+
+      </div>
+
+      <!-- PIE DEL MENÚ MÓVIL -->
+
+      <div class="pie-menu-movil">
+
+        <span>ELEFANTE</span>
+
+        <small>Una experiencia italiana</small>
+
+      </div>
+
+    </nav>
+
+  </div>
+
+</header>

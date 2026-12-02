@@ -1,0 +1,165 @@
+<!-- BARRA SUPERIOR MÓVIL -->
+
+<header class="barra-movil">
+
+  <button
+    type="button"
+    class="boton-menu"
+    (click)="alternarMenu()"
+    [attr.aria-expanded]="menuAbierto"
+    aria-controls="menu-administrativo"
+    aria-label="Abrir menú administrativo">
+
+    <i class="bi bi-list"></i>
+
+  </button>
+
+  <div class="marca-movil">
+
+    <span>ELEFANTE</span>
+
+    <small>ADMINISTRACIÓN</small>
+
+  </div>
+
+  <div class="avatar-movil">
+    {{ iniciales }}
+  </div>
+
+</header>
+
+<!-- FONDO MÓVIL -->
+
+<div
+  class="overlay"
+  *ngIf="menuAbierto"
+  (click)="cerrarMenu()">
+</div>
+
+<!-- MENÚ LATERAL -->
+
+<aside
+  id="menu-administrativo"
+  class="sidebar"
+  [class.sidebar-abierto]="menuAbierto">
+
+  <div class="sidebar-marca">
+
+    <span class="marca-nombre">
+      ELEFANTE
+    </span>
+
+    <span class="marca-descripcion">
+      CUCINA ITALIANA
+    </span>
+
+    <div class="linea-dorada"></div>
+
+    <span class="marca-admin">
+      PANEL ADMINISTRATIVO
+    </span>
+
+  </div>
+
+  <div class="perfil">
+
+    <div class="avatar">
+      {{ iniciales }}
+    </div>
+
+    <div class="perfil-datos">
+
+      <strong>{{ nombre }}</strong>
+
+      <small>
+        {{
+          rol === 'administrador'
+            ? 'Administrador'
+            : 'Empleado'
+        }}
+      </small>
+
+    </div>
+
+  </div>
+
+  <span class="menu-titulo">
+    MENÚ PRINCIPAL
+  </span>
+
+  <nav class="menu">
+
+    <a
+      *ngFor="let enlace of enlacesVisibles"
+      [routerLink]="enlace.ruta"
+      routerLinkActive="enlace-activo"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="menu-enlace"
+      (click)="cerrarMenu()">
+
+      <i
+        class="bi"
+        [ngClass]="enlace.icono">
+      </i>
+
+      <span>{{ enlace.nombre }}</span>
+
+      <i class="bi bi-chevron-right flecha"></i>
+
+    </a>
+
+  </nav>
+
+  <div class="sidebar-inferior">
+
+    <span class="menu-titulo">
+      CUENTA
+    </span>
+
+    <a
+      routerLink="/"
+      class="menu-enlace"
+      (click)="cerrarMenu()">
+
+      <i class="bi bi-globe"></i>
+
+      <span>Ver restaurante</span>
+
+    </a>
+
+    <button
+      type="button"
+      class="menu-enlace cerrar-sesion"
+      (click)="cerrarSesion()"
+      [disabled]="cerrandoSesion">
+
+      <i class="bi bi-box-arrow-left"></i>
+
+      <span>
+        {{
+          cerrandoSesion
+            ? 'Cerrando sesión...'
+            : 'Cerrar sesión'
+        }}
+      </span>
+
+    </button>
+
+    <small
+      *ngIf="error"
+      class="error-sesion"
+      role="alert">
+
+      {{ error }}
+
+    </small>
+
+    <div class="sidebar-footer">
+
+      ELEFANTE · SISTEMA DE GESTIÓN
+
+    </div>
+
+  </div>
+
+</aside>

@@ -1,0 +1,228 @@
+<section class="login-page">
+
+  <!-- PANEL IZQUIERDO -->
+
+  <div class="login-presentacion">
+
+    <div class="presentacion-contenido">
+
+      <span class="marca">
+        ELEFANTE
+      </span>
+
+      <span class="marca-secundaria">
+        CUCINA ITALIANA
+      </span>
+
+      <div class="linea-dorada"></div>
+
+      <span class="etiqueta">
+        SISTEMA DE GESTIÓN
+      </span>
+
+      <h1>
+        Cada detalle hace
+        la diferencia.
+      </h1>
+
+      <p>
+        Administra las reservaciones, los espacios
+        y las experiencias de nuestros invitados
+        desde un solo lugar.
+      </p>
+
+      <div class="caracteristicas">
+
+        <div>
+          <i class="bi bi-calendar-check"></i>
+          Gestión de reservaciones
+        </div>
+
+        <div>
+          <i class="bi bi-grid-3x3-gap"></i>
+          Administración de mesas
+        </div>
+
+        <div>
+          <i class="bi bi-book"></i>
+          Gestión de la carta
+        </div>
+
+      </div>
+
+      <span class="presentacion-footer">
+        ELEFANTE CUCINA ITALIANA
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- PANEL DERECHO -->
+
+  <div class="login-formulario">
+
+    <div class="login-card">
+
+      <a routerLink="/" class="volver">
+
+        <i class="bi bi-arrow-left"></i>
+
+        Volver al restaurante
+
+      </a>
+
+      <div class="login-icono">
+
+        <i class="bi bi-shield-lock"></i>
+
+      </div>
+
+      <span class="subtitulo">
+        ACCESO PRIVADO
+      </span>
+
+      <h2>Bienvenido</h2>
+
+      <p class="descripcion">
+        Inicia sesión para acceder al panel
+        administrativo de Elefante.
+      </p>
+
+      <form
+        #loginForm="ngForm"
+        (ngSubmit)="iniciarSesion()">
+
+        <!-- CORREO -->
+
+        <div class="campo">
+
+          <label for="correo">
+            Correo electrónico
+          </label>
+
+          <div class="input-contenedor">
+
+            <i class="bi bi-envelope icono-input"></i>
+
+            <input
+              id="correo"
+              name="correo"
+              type="email"
+              [(ngModel)]="correo"
+              placeholder="correo@ejemplo.com"
+              autocomplete="username"
+              [disabled]="cargando"
+              email
+              required>
+
+          </div>
+
+        </div>
+
+        <!-- CONTRASEÑA -->
+
+        <div class="campo">
+
+          <label for="password">
+            Contraseña
+          </label>
+
+          <div class="input-contenedor">
+
+            <i class="bi bi-lock icono-input"></i>
+
+            <input
+              id="password"
+              name="password"
+              [type]="mostrarPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              placeholder="Introduce tu contraseña"
+              autocomplete="current-password"
+              [disabled]="cargando"
+              required>
+
+            <button
+              type="button"
+              class="mostrar-password"
+              [attr.aria-label]="
+                mostrarPassword
+                  ? 'Ocultar contraseña'
+                  : 'Mostrar contraseña'
+              "
+              (click)="cambiarVisibilidad()">
+
+              <i
+                class="bi"
+                [class.bi-eye]="!mostrarPassword"
+                [class.bi-eye-slash]="mostrarPassword">
+              </i>
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- MENSAJE DE ERROR -->
+
+        <div
+          class="mensaje-error"
+          *ngIf="error"
+          role="alert">
+
+          <i class="bi bi-exclamation-circle"></i>
+
+          <span>{{ error }}</span>
+
+        </div>
+
+        <!-- INICIAR SESIÓN -->
+
+        <button
+          type="submit"
+          class="btn-login"
+          [disabled]="cargando || loginForm.invalid">
+
+          <span
+            *ngIf="cargando"
+            class="spinner">
+          </span>
+
+          {{
+            cargando
+              ? 'Iniciando sesión...'
+              : 'Iniciar sesión'
+          }}
+
+          <i
+            *ngIf="!cargando"
+            class="bi bi-arrow-right">
+          </i>
+
+        </button>
+
+      </form>
+
+      <div class="aviso-seguridad">
+
+        <i class="bi bi-shield-check"></i>
+
+        <p>
+          Acceso exclusivo para personal autorizado
+          de ELEFANTE Cucina Italiana.
+        </p>
+
+      </div>
+
+      <div class="login-footer">
+
+        Sistema de administración · ELEFANTE
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,515 @@
+:host {
+  display: block;
+
+  --olivo: #69704c;
+  --olivo-oscuro: #454b33;
+  --dorado: #a18a58;
+  --crema: #f6f3ed;
+  --texto: #292b23;
+  --gris: #77776f;
+  --borde: #e7e1d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.login-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--crema);
+}
+
+/* PRESENTACIÓN */
+
+.login-presentacion {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #343a27,
+    #69704c
+  );
+
+  color: white;
+}
+
+.login-presentacion::before {
+  content: '';
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border: 1px solid #ffffff15;
+  border-radius: 50%;
+  top: -170px;
+  right: -150px;
+}
+
+.login-presentacion::after {
+  content: '';
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid #ffffff15;
+  border-radius: 50%;
+  bottom: -130px;
+  left: -100px;
+}
+
+.presentacion-contenido {
+  position: relative;
+  z-index: 1;
+  max-width: 500px;
+  width: 100%;
+}
+
+.marca {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 5vw, 60px);
+  letter-spacing: 8px;
+  font-weight: 400;
+}
+
+.marca-secundaria {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #ded1ad;
+  margin-top: 10px;
+}
+
+.linea-dorada {
+  width: 65px;
+  height: 2px;
+  background: #c5ad76;
+  margin: 35px 0;
+}
+
+.etiqueta {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #d6c69f;
+}
+
+.presentacion-contenido h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 4vw, 55px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.presentacion-contenido p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #ffffffb5;
+  max-width: 400px;
+}
+
+/* CARACTERÍSTICAS */
+
+.caracteristicas {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.caracteristicas div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+  color: #ffffffdc;
+}
+
+.caracteristicas i {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid #ffffff25;
+  border-radius: 10px;
+  color: #d6c69f;
+  font-size: 19px;
+}
+
+.presentacion-footer {
+  display: block;
+  margin-top: 60px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #ffffff60;
+}
+
+/* PANEL DEL FORMULARIO */
+
+.login-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+}
+
+/* VOLVER AL RESTAURANTE */
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 30px;
+  color: var(--olivo);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.volver:hover {
+  text-decoration: underline;
+}
+
+/* ENCABEZADO */
+
+.login-icono {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 25px;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: white;
+  color: var(--olivo);
+  font-size: 28px;
+}
+
+.subtitulo {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--dorado);
+}
+
+.login-card h2 {
+  font-family: Georgia, serif;
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--texto);
+  margin: 12px 0;
+}
+
+.descripcion {
+  color: var(--gris);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+/* CAMPOS */
+
+.campo {
+  margin-bottom: 23px;
+}
+
+.campo label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto);
+  margin-bottom: 10px;
+}
+
+.input-contenedor {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.input-contenedor input {
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  padding: 15px 48px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: white;
+  color: var(--texto);
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-contenedor input:focus {
+  border-color: var(--olivo);
+  box-shadow: 0 0 0 3px #69704c15;
+}
+
+.input-contenedor input::placeholder {
+  color: #aaa99f;
+  font-size: 13px;
+}
+
+.icono-input {
+  position: absolute;
+  left: 17px;
+  color: var(--olivo);
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.mostrar-password {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--gris);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* BOTÓN DE ACCESO */
+
+.btn-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 56px;
+  padding: 15px;
+  margin-top: 30px;
+  border: none;
+  border-radius: 10px;
+  background: var(--olivo);
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-login:hover:not(:disabled) {
+  background: var(--olivo-oscuro);
+}
+
+.btn-login:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+/* MENSAJE DE ERROR */
+
+.mensaje-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid #ebd1cc;
+  border-radius: 9px;
+  background: #fff2ef;
+  color: #a34d40;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mensaje-error i {
+  flex-shrink: 0;
+}
+
+/* AVISO DE SEGURIDAD */
+
+.aviso-seguridad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 18px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+
+.aviso-seguridad i {
+  color: var(--olivo);
+  font-size: 24px;
+}
+
+.aviso-seguridad p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--gris);
+}
+
+.login-footer {
+  text-align: center;
+  color: #99998f;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 40px;
+}
+
+/* CARGANDO */
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ffffff50;
+  border-top-color: white;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1000px) {
+
+  .login-presentacion {
+    padding: 40px;
+  }
+
+  .login-formulario {
+    padding: 35px;
+  }
+
+}
+
+/* RESPONSIVE IPHONE */
+
+@media (max-width: 768px) {
+
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-presentacion {
+    min-height: 210px;
+    padding: 40px 20px;
+    padding-top: max(40px, env(safe-area-inset-top));
+    text-align: center;
+  }
+
+  .marca {
+    font-size: 39px;
+    letter-spacing: 6px;
+  }
+
+  .marca-secundaria {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .linea-dorada {
+    margin: 22px auto;
+  }
+
+  .presentacion-contenido h1,
+  .presentacion-contenido p,
+  .caracteristicas,
+  .presentacion-footer {
+    display: none;
+  }
+
+  .login-formulario {
+    align-items: flex-start;
+    padding: 30px 25px 45px;
+    padding-bottom: max(
+      45px,
+      env(safe-area-inset-bottom)
+    );
+  }
+
+  .login-card {
+    max-width: 450px;
+  }
+
+  .volver {
+    margin-bottom: 20px;
+  }
+
+  .login-icono {
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .login-card h2 {
+    font-size: 40px;
+  }
+
+  .descripcion {
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+
+  .input-contenedor input {
+    font-size: 16px;
+    min-height: 56px;
+  }
+
+  .btn-login {
+    min-height: 56px;
+  }
+
+}
+
+@media (max-width: 375px) {
+
+  .login-formulario {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .marca {
+    font-size: 34px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  * {
+    transition: none !important;
+  }
+
+}

@@ -1,0 +1,2885 @@
+/* ==========================================
+   ELEFANTE CUCINA ITALIANA
+   DASHBOARD ADMINISTRATIVO RESPONSIVE
+========================================== */
+
+:host {
+  display: block;
+
+  --fondo: #f5f3ee;
+  --blanco: #ffffff;
+  --texto: #292c25;
+  --gris: #73766c;
+  --dorado: #b49a62;
+  --olivo: #69704c;
+  --olivo-oscuro: #505638;
+  --borde: #e8e5dd;
+
+  --verde: #54764b;
+  --azul: #3c6594;
+  --rojo: #b65c52;
+
+  --radio: 16px;
+  --sombra: 0 4px 18px rgba(35, 39, 28, 0.04);
+
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   ESTRUCTURA PRINCIPAL
+========================================== */
+
+.admin-layout {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--fondo);
+}
+
+.dashboard {
+  min-width: 0;
+  min-height: 100vh;
+
+  margin-left: 260px;
+  padding: 32px;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.dashboard-header > div:first-child {
+  min-width: 0;
+}
+
+.etiqueta,
+.fecha-etiqueta {
+  display: block;
+
+  color: #927a46;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  line-height: 1.6;
+}
+
+.dashboard-header h1 {
+  margin: 10px 0;
+
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.dashboard-header p {
+  margin: 0;
+
+  color: var(--gris);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.estado-sistema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+  padding: 10px 15px;
+
+  flex-shrink: 0;
+
+  background: #e8efe3;
+  color: #54764b;
+
+  border: 1px solid #dce7d5;
+  border-radius: 30px;
+
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.punto-verde {
+  display: inline-block;
+
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  background: #729c5c;
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 3px #729c5c20;
+}
+
+/* ==========================================
+   PRÓXIMA RESERVACIÓN
+========================================== */
+
+.proxima-reservacion {
+  position: relative;
+
+  min-width: 0;
+  padding: 28px;
+  margin-bottom: 24px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #222421,
+    #3e4533
+  );
+
+  color: #f6f3ed;
+
+  border: 1px solid #b49a6240;
+  border-radius: 20px;
+
+  box-shadow: 0 8px 24px #22242115;
+}
+
+.proxima-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.proxima-etiqueta {
+  display: block;
+
+  color: #d3bd8b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+.proxima-encabezado h2 {
+  margin: 8px 0;
+
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.proxima-icono {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  background: #b49a621a;
+  border: 1px solid #b49a6240;
+  border-radius: 14px;
+
+  color: #d3bd8b;
+  font-size: 23px;
+}
+
+/* TIEMPO RESTANTE */
+
+.proxima-tiempo {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 9px 14px;
+  margin: 14px 0 22px;
+
+  background: #a8c68a16;
+  color: #d3e6be;
+
+  border: 1px solid #a8c68a30;
+  border-radius: 30px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.punto-proxima {
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  background: #a8c68a;
+  border-radius: 50%;
+}
+
+/* CLIENTE */
+
+.proxima-cliente {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.proxima-cliente > div:last-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.proxima-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 62px;
+  height: 62px;
+
+  flex-shrink: 0;
+
+  background: #b49a62;
+  color: #222421;
+
+  border-radius: 50%;
+
+  font-family: Georgia, serif;
+  font-size: 28px;
+}
+
+.proxima-cliente small {
+  color: #d3bd8b;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.proxima-cliente h3 {
+  margin: 3px 0 7px;
+
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.proxima-cliente-boton {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+
+  max-width: 100%;
+  min-height: 44px;
+
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+
+  color: inherit;
+  font: inherit;
+  text-align: left;
+
+  overflow-wrap: anywhere;
+}
+
+.proxima-cliente-boton i {
+  flex-shrink: 0;
+
+  color: #d3bd8b;
+  font-size: 15px;
+}
+
+/* DETALLES */
+
+.proxima-detalles {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.proxima-dato {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+  padding: 16px;
+
+  background: #ffffff08;
+
+  border: 1px solid #ffffff16;
+  border-radius: 12px;
+}
+
+.proxima-dato > i {
+  flex-shrink: 0;
+
+  color: #d3bd8b;
+  font-size: 20px;
+}
+
+.proxima-dato div {
+  min-width: 0;
+}
+
+.proxima-dato small {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #c0c3b7;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.proxima-dato strong {
+  display: block;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.proxima-salon {
+  grid-column: 1 / -1;
+
+  background: #b49a6210;
+  border-color: #b49a6240;
+}
+
+.proxima-salon strong {
+  color: #e1c88f;
+  font-size: 17px;
+}
+
+/* SIN PRÓXIMA RESERVACIÓN */
+
+.proxima-vacia {
+  padding: 30px 12px;
+  text-align: center;
+}
+
+.proxima-vacia i {
+  color: #b49a62;
+  font-size: 38px;
+}
+
+.proxima-vacia h3 {
+  margin: 15px 0 10px;
+
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.proxima-vacia p {
+  margin: 0;
+
+  color: #b5b7ac;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   SELECTOR DE FECHA
+========================================== */
+
+.barra-fecha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 20px;
+  margin-bottom: 22px;
+
+  background: var(--blanco);
+
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+
+  box-shadow: var(--sombra);
+}
+
+.barra-fecha h2 {
+  margin: 6px 0 0;
+
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  text-transform: capitalize;
+}
+
+.controles-fecha {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.controles-fecha input,
+.btn-secundario,
+.btn-actualizar {
+  min-height: 46px;
+
+  padding: 10px 14px;
+
+  background: white;
+  color: var(--texto);
+
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+
+  font-size: 14px;
+}
+
+.controles-fecha input {
+  min-width: 0;
+  color-scheme: light;
+}
+
+.btn-secundario {
+  font-weight: 600;
+}
+
+.btn-actualizar {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+
+  flex-shrink: 0;
+
+  background: var(--olivo);
+  border-color: var(--olivo);
+
+  color: white;
+  font-size: 20px;
+}
+
+/* ==========================================
+   ESTADÍSTICAS PRINCIPALES
+========================================== */
+
+.estadisticas {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.tarjeta-estadistica {
+  min-width: 0;
+
+  padding: 20px;
+
+  background: white;
+
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tarjeta-superior span {
+  min-width: 0;
+
+  color: var(--gris);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.icono-estadistica {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  font-size: 20px;
+}
+
+.dorado {
+  background: #f4eddf;
+  color: #9b824e;
+}
+
+.verde {
+  background: #e8efe3;
+  color: #69704c;
+}
+
+.naranja {
+  background: #f8eee4;
+  color: #a87849;
+}
+
+.azul {
+  background: #e8edf3;
+  color: #587694;
+}
+
+.tarjeta-estadistica > strong {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.tarjeta-estadistica small {
+  display: block;
+
+  color: var(--gris);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   RESUMEN DE ESTADOS
+========================================== */
+
+.resumen-estados {
+  display: grid;
+
+  grid-template-columns:
+    repeat(5, minmax(0, 1fr));
+
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.estado-item {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+  gap: 8px;
+  padding: 14px;
+
+  background: white;
+
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+
+  font-size: 12px;
+}
+
+.estado-item strong {
+  margin-left: auto;
+  font-size: 19px;
+}
+
+.indicador {
+  width: 9px;
+  height: 9px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+}
+
+.indicador.confirmado {
+  background: #7a9b69;
+}
+
+.indicador.pendiente {
+  background: #c8a65d;
+}
+
+.indicador.cancelado {
+  background: #c47f75;
+}
+
+.indicador.en-servicio {
+  background: #3c6594;
+}
+
+.indicador.finalizado {
+  background: #85877e;
+}
+
+/* ==========================================
+   ETIQUETAS DE ESTADO
+========================================== */
+
+.estado-reserva,
+.badge-estado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  width: fit-content;
+  max-width: 100%;
+
+  padding: 7px 11px;
+
+  background: #eeeeea;
+  color: #62645c;
+
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  white-space: nowrap;
+}
+
+.estado-reserva i {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.estado-reserva.confirmada,
+.badge-estado.confirmada {
+  background: #e7f0e2;
+  color: #4e7543;
+}
+
+.estado-reserva.pendiente,
+.badge-estado.pendiente {
+  background: #faf0d9;
+  color: #92702e;
+}
+
+.estado-reserva.en_servicio {
+  background: #e4edf9;
+  color: #3c6594;
+}
+
+.estado-reserva.finalizada {
+  background: #eeefeb;
+  color: #666a60;
+}
+
+.estado-reserva.cancelada,
+.badge-estado.cancelada {
+  background: #fae9e5;
+  color: #a65449;
+}
+
+/* ==========================================
+   CONTROL DE OCUPACIÓN
+========================================== */
+
+.control-ocupacion {
+  min-width: 0;
+
+  padding: 24px;
+  margin-bottom: 24px;
+
+  background: white;
+
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+
+  box-shadow: var(--sombra);
+}
+
+.ocupacion-encabezado {
+  margin-bottom: 22px;
+}
+
+.ocupacion-encabezado > span {
+  display: block;
+
+  color: #927a46;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.ocupacion-encabezado h2 {
+  margin: 8px 0;
+
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.ocupacion-encabezado p {
+  margin: 0;
+
+  color: var(--gris);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ocupacion-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ocupacion-card {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+}
+
+.ocupacion-card > i {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  margin-bottom: 13px;
+
+  background: #ffffff80;
+  border-radius: 11px;
+
+  font-size: 19px;
+}
+
+.ocupacion-card > span {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ocupacion-card > strong {
+  display: block;
+
+  margin: 9px 0;
+
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.ocupacion-card > small {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ocupacion-card.ocupadas {
+  background: #edf3fa;
+  border-color: #dbe6f4;
+  color: #3c6594;
+}
+
+.ocupacion-card.libres {
+  background: #eef3e9;
+  border-color: #dfe8d8;
+  color: #54764b;
+}
+
+.ocupacion-card.finalizadas {
+  background: #f5f3ed;
+  border-color: #e9e5d9;
+  color: #77796d;
+}
+
+/* ==========================================
+   CLIENTES EN SERVICIO
+========================================== */
+
+.ocupacion-lista h3 {
+  margin: 0 0 16px;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ocupacion-vacia {
+  padding: 28px 15px;
+
+  background: #f8f8f4;
+
+  border: 1px dashed #dedfd5;
+  border-radius: 13px;
+
+  color: var(--gris);
+  text-align: center;
+}
+
+.ocupacion-vacia i {
+  color: var(--olivo);
+  font-size: 28px;
+}
+
+.ocupacion-vacia p {
+  margin: 10px 0 0;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cliente-en-servicio {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr) auto auto;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 15px;
+  margin-bottom: 10px;
+
+  background: #f7faff;
+
+  border: 1px solid #e0e8f2;
+  border-radius: 13px;
+}
+
+.cliente-boton {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--texto);
+  text-align: left;
+}
+
+.cliente-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  background: #f1ecdf;
+  color: #927a46;
+
+  border-radius: 50%;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cliente-en-servicio .cliente-avatar {
+  background: #e2edf8;
+  color: #3c6594;
+}
+
+.cliente-informacion {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 5px;
+}
+
+.cliente-informacion strong {
+  display: block;
+
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.cliente-informacion small {
+  display: block;
+
+  color: var(--gris);
+  font-size: 11px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.cliente-boton > i:last-child {
+  flex-shrink: 0;
+
+  color: #a18a58;
+  font-size: 13px;
+}
+
+.tiempo-ocupacion {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  width: fit-content;
+  padding: 8px 11px;
+
+  background: #e7eff9;
+  color: #3c6594;
+
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aviso-ocupacion {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 13px;
+  margin-top: 18px;
+
+  background: #f7f3e9;
+  color: #79683f;
+
+  border: 1px solid #eae1ca;
+  border-radius: 11px;
+}
+
+.aviso-ocupacion > i {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.aviso-ocupacion p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   PANELES
+========================================== */
+
+.panel {
+  min-width: 0;
+
+  padding: 24px;
+  margin-bottom: 24px;
+
+  background: white;
+
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+
+  box-shadow: var(--sombra);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.panel-header > div {
+  min-width: 0;
+}
+
+.panel-header h2 {
+  margin: 7px 0 0;
+
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.icono-panel {
+  flex-shrink: 0;
+
+  color: var(--dorado);
+  font-size: 24px;
+}
+
+.total-registros {
+  flex-shrink: 0;
+
+  padding: 8px 12px;
+
+  background: #f2f0e9;
+  color: var(--olivo);
+
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.instruccion-gestion {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 7px;
+  margin: 10px 0 0;
+
+  color: var(--gris);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.instruccion-gestion i {
+  flex-shrink: 0;
+  color: #a18a58;
+}
+
+/* ==========================================
+   TABLA DE RESERVACIONES
+========================================== */
+
+.tabla-contenedor {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabla-reservaciones {
+  width: 100%;
+
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabla-reservaciones th {
+  padding: 15px 12px;
+
+  background: #f7f6f2;
+  color: var(--gris);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+
+  text-transform: uppercase;
+}
+
+.tabla-reservaciones td {
+  padding: 15px 12px;
+
+  border-bottom: 1px solid #efede7;
+
+  font-size: 12px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.tabla-reservaciones tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-reservaciones td:first-child {
+  min-width: 160px;
+}
+
+.tabla-reservaciones td:nth-child(2),
+.tabla-reservaciones td:nth-child(3),
+.tabla-reservaciones td:nth-child(4) {
+  white-space: nowrap;
+}
+
+.tabla-reservaciones td > i {
+  color: var(--olivo);
+}
+
+.nombre-salon {
+  color: var(--gris);
+  font-size: 12px;
+}
+
+.etiqueta-proxima {
+  color: #927a46 !important;
+  font-weight: 600;
+}
+
+.fila-proxima {
+  background: #fcfaf4;
+}
+
+.fila-en-servicio {
+  background: #f0f5fa;
+}
+
+.fila-en-servicio .cliente-avatar {
+  background: #e2edf8;
+  color: #3c6594;
+}
+
+.fila-finalizada {
+  background: #f8f8f5;
+}
+
+.fila-finalizada .cliente-avatar {
+  background: #eaeae7;
+  color: #77776f;
+}
+
+/* ==========================================
+   DISTRIBUCIÓN POR SALÓN
+========================================== */
+
+.distribucion-salones {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+}
+
+.salon-estadistica {
+  min-width: 0;
+
+  padding: 17px;
+
+  background: #faf9f6;
+
+  border: 1px solid #eeebe3;
+  border-radius: 12px;
+}
+
+.salon-informacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 14px;
+
+  font-size: 13px;
+}
+
+.salon-informacion > span {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.salon-informacion i {
+  flex-shrink: 0;
+  color: var(--dorado);
+}
+
+.salon-informacion strong {
+  flex-shrink: 0;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.barra-progreso {
+  width: 100%;
+  height: 9px;
+
+  background: #eae8df;
+
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.barra-valor {
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    #69704c,
+    #a0a781
+  );
+
+  border-radius: 20px;
+
+  transition: width 0.4s ease;
+}
+
+.salon-estadistica small {
+  display: block;
+
+  margin-top: 10px;
+
+  color: var(--gris);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   MODAL DE GESTIÓN DE RESERVACIONES
+========================================== */
+
+.gestion-overlay {
+  position: fixed;
+  inset: 0;
+
+  z-index: 3000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(25, 28, 21, 0.65);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gestion-modal {
+  width: 100%;
+  max-width: 540px;
+
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+
+  padding: 26px;
+
+  background: white;
+
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+
+  box-shadow: 0 20px 70px #00000030;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  animation: aparecerModal 0.22s ease-out;
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ENCABEZADO DEL MODAL */
+
+.gestion-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.gestion-header > div {
+  min-width: 0;
+}
+
+.gestion-header span {
+  display: block;
+
+  color: #927a46;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.gestion-header h2 {
+  margin: 8px 0 0;
+
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.gestion-cerrar {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  background: #f2f1ec;
+  color: var(--texto);
+
+  border: 0;
+  border-radius: 50%;
+
+  font-size: 16px;
+}
+
+/* INFORMACIÓN DEL CLIENTE */
+
+.gestion-cliente {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 10px 0 24px;
+
+  text-align: center;
+}
+
+.gestion-avatar {
+  display: grid;
+  place-items: center;
+
+  width: 72px;
+  height: 72px;
+
+  background: #f0ebdd;
+  color: #a18a58;
+
+  border-radius: 50%;
+
+  font-size: 30px;
+}
+
+.gestion-cliente h3 {
+  max-width: 100%;
+
+  margin: 15px 0 12px;
+
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+
+  overflow-wrap: anywhere;
+}
+
+/* DATOS DE RESERVACIÓN */
+
+.gestion-datos {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.gestion-datos > div {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  min-width: 0;
+  gap: 7px;
+
+  padding: 15px;
+
+  background: #f8f7f3;
+
+  border: 1px solid #eeebe3;
+  border-radius: 12px;
+}
+
+.gestion-datos i {
+  color: #a18a58;
+  font-size: 18px;
+}
+
+.gestion-datos span {
+  color: var(--gris);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.gestion-datos strong {
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.gestion-datos .dato-completo {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================
+   REGISTROS DE LLEGADA Y SALIDA
+========================================== */
+
+.registro-llegada,
+.registro-salida {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  padding: 15px;
+  margin-bottom: 12px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+.registro-llegada {
+  background: #edf3fa;
+  border-color: #dce6f2;
+  color: #3c6594;
+}
+
+.registro-salida {
+  background: #edf3e8;
+  border-color: #dce7d4;
+  color: #54764b;
+}
+
+.registro-llegada > i,
+.registro-salida > i {
+  flex-shrink: 0;
+
+  margin-top: 3px;
+  font-size: 21px;
+}
+
+.registro-llegada > div,
+.registro-salida > div {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 6px;
+}
+
+.registro-llegada span,
+.registro-salida span {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.registro-llegada strong,
+.registro-salida strong {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.registro-llegada small {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   BOTONES DEL MODAL
+========================================== */
+
+.gestion-acciones {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.gestion-acciones button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 52px;
+
+  padding: 14px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.gestion-acciones button i {
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.btn-llegada {
+  background: var(--olivo);
+  color: white;
+}
+
+.btn-liberar {
+  background: #3c6594;
+  color: white;
+}
+
+.btn-cerrar-gestion {
+  background: #f5f3ee;
+  color: #686b61;
+
+  border-color: var(--borde) !important;
+}
+
+.gestion-acciones .aviso-ocupacion {
+  margin: 0;
+}
+
+.gestion-error {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 13px;
+  margin-top: 12px;
+
+  background: #fff0ed;
+  color: #a65449;
+
+  border: 1px solid #f0d6cf;
+  border-radius: 11px;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.gestion-error i {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+/* ==========================================
+   MENSAJES DE ÉXITO Y ERROR
+========================================== */
+
+.mensaje-operacion {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px 16px;
+  margin-bottom: 20px;
+
+  background: #eaf3e5;
+  color: #4e7543;
+
+  border: 1px solid #d7e7d0;
+  border-radius: 13px;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mensaje-operacion > i {
+  flex-shrink: 0;
+  font-size: 21px;
+}
+
+.mensaje-operacion span {
+  flex: 1;
+  min-width: 0;
+}
+
+.mensaje-operacion button {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  background: transparent;
+  border: 0;
+
+  color: #54764b;
+  font-size: 15px;
+}
+
+.mensaje-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 16px;
+  margin-bottom: 22px;
+
+  background: #fff1ed;
+  color: #a45247;
+
+  border: 1px solid #ebd2cc;
+  border-radius: 13px;
+}
+
+.mensaje-error > i {
+  font-size: 21px;
+}
+
+.mensaje-error p {
+  flex: 1;
+  min-width: 0;
+
+  margin: 0;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mensaje-error button {
+  min-height: 44px;
+
+  padding: 10px 18px;
+
+  background: #a45247;
+  color: white;
+
+  border: 0;
+  border-radius: 9px;
+
+  font-size: 13px;
+}
+
+/* ==========================================
+   CARGA Y ESTADOS VACÍOS
+========================================== */
+
+.sin-datos,
+.estado-carga {
+  padding: 38px 15px;
+
+  color: var(--gris);
+  text-align: center;
+}
+
+.sin-datos i {
+  color: var(--dorado);
+  font-size: 38px;
+}
+
+.sin-datos h3 {
+  margin: 15px 0 10px;
+
+  color: var(--texto);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.sin-datos p,
+.estado-carga p {
+  margin: 10px 0;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.spinner {
+  width: 35px;
+  height: 35px;
+
+  margin: 0 auto 20px;
+
+  border: 3px solid #e3e0d7;
+  border-top-color: var(--olivo);
+  border-radius: 50%;
+
+  animation: girar 0.8s linear infinite;
+}
+
+.girando {
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   PIE DEL DASHBOARD
+========================================== */
+
+.dashboard-footer {
+  padding: 15px 0 25px;
+
+  color: var(--gris);
+  text-align: center;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.dashboard-footer p {
+  margin: 12px 0 0;
+}
+
+.actualizacion-automatica {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+}
+
+/* ==========================================
+   EFECTOS SOLO EN COMPUTADORAS
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .btn-llegada:hover {
+    background: var(--olivo-oscuro);
+  }
+
+  .btn-liberar:hover {
+    background: #2f5078;
+  }
+
+  .btn-cerrar-gestion:hover {
+    background: #ebe8df;
+  }
+
+  .btn-actualizar:hover {
+    background: var(--olivo-oscuro);
+  }
+
+  .btn-secundario:hover {
+    background: #f5f3ee;
+  }
+
+  .cliente-boton:hover .cliente-informacion strong {
+    color: var(--olivo);
+    text-decoration: underline;
+  }
+
+  .proxima-cliente-boton:hover {
+    color: #e1c88f;
+  }
+
+  .tabla-reservaciones tbody tr:hover {
+    background: #f7f6f1;
+  }
+
+}
+
+/* ==========================================
+   COMPUTADORAS MEDIANAS
+========================================== */
+
+@media (max-width: 1450px) {
+
+  .dashboard {
+    padding: 26px;
+  }
+
+  .resumen-estados {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 1250px) {
+
+  .estadisticas {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .proxima-detalles {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* ==========================================
+   TABLETS Y PANTALLAS MEDIANAS
+========================================== */
+
+@media (max-width: 991px) {
+
+  .dashboard {
+    margin-left: 0;
+    padding: 24px;
+  }
+
+  .dashboard-header {
+    margin-bottom: 24px;
+  }
+
+  .proxima-reservacion {
+    padding: 24px;
+  }
+
+  .estadisticas {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .tabla-reservaciones td {
+    padding: 13px 9px;
+  }
+
+}
+
+/* ==========================================
+   CELULARES: IPHONE Y ANDROID
+========================================== */
+
+@media (max-width: 600px) {
+
+  /* ESTRUCTURA GENERAL */
+
+  .dashboard {
+    width: 100%;
+    margin-left: 0;
+
+    padding: 18px 14px;
+
+    padding-left:
+      max(14px, env(safe-area-inset-left));
+
+    padding-right:
+      max(14px, env(safe-area-inset-right));
+
+    padding-bottom:
+      calc(24px + env(safe-area-inset-bottom));
+  }
+
+  /* ENCABEZADO */
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .dashboard-header h1 {
+    margin: 8px 0;
+
+    font-size: 28px;
+    line-height: 1.25;
+  }
+
+  .dashboard-header p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .etiqueta,
+  .fecha-etiqueta {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+  }
+
+  .estado-sistema {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  /* PRÓXIMA RESERVACIÓN */
+
+  .proxima-reservacion {
+    padding: 18px;
+    margin-bottom: 18px;
+
+    border-radius: 17px;
+  }
+
+  .proxima-encabezado {
+    gap: 10px;
+  }
+
+  .proxima-encabezado h2 {
+    font-size: 23px;
+  }
+
+  .proxima-etiqueta {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .proxima-icono {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+    font-size: 19px;
+  }
+
+  .proxima-tiempo {
+    margin: 12px 0 18px;
+
+    font-size: 11px;
+  }
+
+  .proxima-cliente {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .proxima-avatar {
+    width: 49px;
+    height: 49px;
+
+    font-size: 24px;
+  }
+
+  .proxima-cliente h3 {
+    font-size: 22px;
+  }
+
+  .proxima-cliente-boton {
+    min-height: 44px;
+    font-size: inherit;
+  }
+
+  .proxima-detalles {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .proxima-dato {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .proxima-dato > i {
+    font-size: 18px;
+  }
+
+  .proxima-dato small {
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+
+  .proxima-dato strong {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .proxima-salon {
+    flex-direction: row;
+    align-items: center;
+
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .proxima-salon strong {
+    font-size: 15px;
+  }
+
+  .proxima-vacia {
+    padding: 24px 4px;
+  }
+
+  .proxima-vacia h3 {
+    font-size: 21px;
+  }
+
+  /* SELECTOR DE FECHA */
+
+  .barra-fecha {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 15px;
+
+    padding: 15px;
+    margin-bottom: 16px;
+
+    border-radius: 14px;
+  }
+
+  .barra-fecha h2 {
+    font-size: 16px;
+  }
+
+  .controles-fecha {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr) auto 46px;
+
+    width: 100%;
+    gap: 7px;
+  }
+
+  .controles-fecha input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 8px 10px;
+
+    font-size: 16px;
+
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .controles-fecha input::-webkit-date-and-time-value {
+    min-height: 20px;
+    text-align: left;
+  }
+
+  .btn-secundario,
+  .btn-actualizar {
+    min-height: 48px;
+  }
+
+  .btn-secundario {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  /* ESTADÍSTICAS: DOS COLUMNAS */
+
+  .estadisticas {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .tarjeta-estadistica {
+    display: flex;
+    flex-direction: column;
+
+    padding: 14px;
+
+    border-radius: 14px;
+  }
+
+  .tarjeta-superior {
+    align-items: flex-start;
+
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .tarjeta-superior span {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .icono-estadistica {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 9px;
+    font-size: 16px;
+  }
+
+  .tarjeta-estadistica > strong {
+    margin-top: auto;
+    margin-bottom: 8px;
+
+    font-size: 34px;
+  }
+
+  .tarjeta-estadistica small {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* RESUMEN DE ESTADOS */
+
+  .resumen-estados {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .estado-item {
+    flex-wrap: wrap;
+
+    gap: 7px;
+    padding: 12px;
+
+    border-radius: 11px;
+    font-size: 12px;
+  }
+
+  .estado-item strong {
+    width: 100%;
+
+    margin: 3px 0 0;
+
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .resumen-estados .estado-item:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .resumen-estados .estado-item:last-child strong {
+    width: auto;
+    margin: 0 0 0 auto;
+  }
+
+  /* OCUPACIÓN ACTUAL */
+
+  .control-ocupacion {
+    padding: 16px;
+    margin-bottom: 18px;
+
+    border-radius: 16px;
+  }
+
+  .ocupacion-encabezado {
+    margin-bottom: 17px;
+  }
+
+  .ocupacion-encabezado > span {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .ocupacion-encabezado h2 {
+    font-size: 24px;
+  }
+
+  .ocupacion-encabezado p {
+    font-size: 12px;
+  }
+
+  .ocupacion-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+
+  .ocupacion-card {
+    padding: 13px;
+    border-radius: 12px;
+  }
+
+  .ocupacion-card > i {
+    width: 33px;
+    height: 33px;
+
+    margin-bottom: 10px;
+
+    font-size: 16px;
+  }
+
+  .ocupacion-card > span {
+    font-size: 12px;
+  }
+
+  .ocupacion-card > strong {
+    font-size: 33px;
+  }
+
+  .ocupacion-card > small {
+    font-size: 11px;
+  }
+
+  .ocupacion-card.finalizadas {
+    grid-column: 1 / -1;
+
+    display: grid;
+
+    grid-template-columns:
+      36px minmax(0, 1fr) auto;
+
+    align-items: center;
+
+    gap: 8px 12px;
+  }
+
+  .ocupacion-card.finalizadas > i {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    margin: 0;
+  }
+
+  .ocupacion-card.finalizadas > span {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ocupacion-card.finalizadas > strong {
+    grid-column: 3;
+    grid-row: 1 / 3;
+
+    margin: 0;
+  }
+
+  .ocupacion-card.finalizadas > small {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* CLIENTES EN SERVICIO */
+
+  .ocupacion-lista h3 {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .cliente-en-servicio {
+    grid-template-columns:
+      minmax(0, 1fr) auto;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    border-radius: 12px;
+  }
+
+  .cliente-en-servicio .cliente-boton {
+    grid-column: 1 / -1;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #e0e8f2;
+  }
+
+  .cliente-avatar {
+    width: 42px;
+    height: 42px;
+
+    font-size: 16px;
+  }
+
+  .cliente-informacion strong {
+    font-size: 14px;
+  }
+
+  .cliente-informacion small {
+    font-size: 11px;
+  }
+
+  .tiempo-ocupacion {
+    padding: 7px 9px;
+
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .estado-reserva {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .aviso-ocupacion {
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .aviso-ocupacion p {
+    font-size: 12px;
+  }
+
+  /* PANELES */
+
+  .panel {
+    padding: 15px;
+    margin-bottom: 18px;
+
+    border-radius: 16px;
+  }
+
+  .panel-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .panel-header h2 {
+    font-size: 23px;
+  }
+
+  .total-registros {
+    font-size: 11px;
+  }
+
+  .instruccion-gestion {
+    font-size: 12px;
+  }
+
+  /* ========================================
+     TABLA CONVERTIDA EN TARJETAS
+  ======================================== */
+
+  .tabla-contenedor {
+    overflow: visible;
+  }
+
+  .tabla-reservaciones,
+  .tabla-reservaciones tbody {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tabla-reservaciones thead {
+    display: none;
+  }
+
+  .tabla-reservaciones tr {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+
+    gap: 12px 10px;
+
+    padding: 13px;
+    margin-bottom: 12px;
+
+    background: #faf9f6;
+
+    border: 1px solid #e9e6dd;
+    border-radius: 13px;
+  }
+
+  .tabla-reservaciones td {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 5px;
+    padding: 0;
+
+    border: 0;
+
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.5;
+
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .tabla-reservaciones td::before {
+    content: attr(data-label);
+
+    display: block;
+
+    color: var(--gris);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  /* NOMBRE DEL CLIENTE */
+
+  .tabla-reservaciones td:first-child {
+    grid-column: 1 / -1;
+
+    min-width: 0;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #e8e5dd;
+  }
+
+  .tabla-reservaciones td:first-child::before {
+    display: none;
+  }
+
+  .tabla-reservaciones .cliente-boton {
+    min-height: 48px;
+  }
+
+  /* SALÓN */
+
+  .tabla-reservaciones td:nth-child(5) {
+    min-width: 0;
+  }
+
+  .nombre-salon {
+    color: var(--texto);
+
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  /* ESTADO */
+
+  .tabla-reservaciones td:last-child {
+    grid-column: 1 / -1;
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid #e8e5dd;
+  }
+
+  .tabla-reservaciones td:last-child::before {
+    font-size: 11px;
+  }
+
+  .tabla-reservaciones tr.fila-proxima {
+    background: #fcfaf2;
+    border-color: #e8dfc7;
+  }
+
+  .tabla-reservaciones tr.fila-en-servicio {
+    background: #f0f5fa;
+    border-color: #dce6f2;
+  }
+
+  .tabla-reservaciones tr.fila-finalizada {
+    background: #f7f7f3;
+    border-color: #e5e6df;
+  }
+
+  /* DISTRIBUCIÓN POR SALÓN */
+
+  .distribucion-salones {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .salon-estadistica {
+    padding: 14px;
+  }
+
+  .salon-informacion {
+    font-size: 13px;
+  }
+
+  /* ========================================
+     MODAL MÓVIL TIPO BOTTOM SHEET
+  ======================================== */
+
+  .gestion-overlay {
+    align-items: flex-end;
+    justify-content: center;
+
+    padding: 0;
+
+    padding-top:
+      max(14px, env(safe-area-inset-top));
+  }
+
+  .gestion-modal {
+    width: 100%;
+    max-width: none;
+
+    max-height: 92vh;
+    max-height: 92dvh;
+
+    padding: 20px 17px;
+
+    padding-left:
+      max(17px, env(safe-area-inset-left));
+
+    padding-right:
+      max(17px, env(safe-area-inset-right));
+
+    padding-bottom:
+      calc(20px + env(safe-area-inset-bottom));
+
+    border-radius: 24px 24px 0 0;
+
+    border-bottom: none;
+
+    animation: subirModal 0.25s ease-out;
+  }
+
+  .gestion-modal::before {
+    content: '';
+
+    display: block;
+
+    width: 38px;
+    height: 4px;
+
+    margin: 0 auto 20px;
+
+    background: #d9d9d0;
+
+    border-radius: 10px;
+  }
+
+  @keyframes subirModal {
+    from {
+      transform: translateY(100%);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .gestion-header {
+    margin-bottom: 16px;
+  }
+
+  .gestion-header h2 {
+    font-size: 24px;
+  }
+
+  .gestion-header span {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .gestion-cerrar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .gestion-cliente {
+    padding: 4px 0 20px;
+  }
+
+  .gestion-avatar {
+    width: 62px;
+    height: 62px;
+
+    font-size: 27px;
+  }
+
+  .gestion-cliente h3 {
+    font-size: 24px;
+  }
+
+  .gestion-datos {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .gestion-datos > div {
+    padding: 12px;
+    border-radius: 11px;
+  }
+
+  .gestion-datos i {
+    font-size: 17px;
+  }
+
+  .gestion-datos span {
+    font-size: 11px;
+  }
+
+  .gestion-datos strong {
+    font-size: 13px;
+  }
+
+  .registro-llegada,
+  .registro-salida {
+    padding: 13px;
+  }
+
+  .gestion-acciones {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .gestion-acciones button {
+    min-height: 55px;
+
+    padding: 14px 12px;
+
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  /* MENSAJES */
+
+  .mensaje-operacion {
+    align-items: flex-start;
+
+    gap: 9px;
+    padding: 12px;
+
+    font-size: 12px;
+  }
+
+  .mensaje-operacion > i {
+    margin-top: 3px;
+    font-size: 18px;
+  }
+
+  .mensaje-operacion button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mensaje-error button {
+    width: 100%;
+  }
+
+  /* FOOTER */
+
+  .dashboard-footer {
+    padding: 12px 0 18px;
+    font-size: 11px;
+  }
+
+}
+
+/* ==========================================
+   IPHONE MINI, SE Y CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 375px) {
+
+  .dashboard {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 25px;
+  }
+
+  .proxima-reservacion {
+    padding: 15px;
+  }
+
+  .proxima-encabezado h2 {
+    font-size: 21px;
+  }
+
+  .proxima-cliente h3 {
+    font-size: 20px;
+  }
+
+  .proxima-dato {
+    padding: 10px;
+  }
+
+  .tarjeta-estadistica {
+    padding: 11px;
+  }
+
+  .tarjeta-superior span {
+    font-size: 11px;
+  }
+
+  .icono-estadistica {
+    width: 29px;
+    height: 29px;
+
+    font-size: 14px;
+  }
+
+  .tarjeta-estadistica > strong {
+    font-size: 30px;
+  }
+
+  .tarjeta-estadistica small {
+    font-size: 10px;
+  }
+
+  .control-ocupacion,
+  .panel {
+    padding: 12px;
+  }
+
+  .ocupacion-card {
+    padding: 11px;
+  }
+
+  .cliente-en-servicio {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .cliente-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cliente-informacion strong {
+    font-size: 13px;
+  }
+
+  .estado-reserva {
+    padding: 6px 8px;
+  }
+
+  .gestion-modal {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+}
+
+/* ==========================================
+   CELULARES EN POSICIÓN HORIZONTAL
+========================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+  .gestion-overlay {
+    align-items: center;
+    padding: 10px;
+  }
+
+  .gestion-modal {
+    max-width: 540px;
+
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+
+    border-radius: 18px;
+  }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+}

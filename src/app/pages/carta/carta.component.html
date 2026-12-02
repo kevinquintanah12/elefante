@@ -1,0 +1,474 @@
+<!-- =====================================
+     ENCABEZADO DE LA CARTA
+====================================== -->
+
+<section class="carta-hero">
+
+  <div class="carta-hero-overlay"></div>
+
+  <div class="carta-hero-contenido">
+
+    <span class="etiqueta">
+
+      <span></span>
+
+      LA NOSTRA CUCINA
+
+      <span></span>
+
+    </span>
+
+    <h1>Nuestra <em>carta</em></h1>
+
+    <p>
+      Una selección de sabores, aromas y tradiciones
+      inspirados en la gastronomía italiana.
+    </p>
+
+    <div class="hero-detalle">
+
+      <i class="bi bi-fork-knife"></i>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     CONTENIDO PRINCIPAL
+====================================== -->
+
+<section class="carta-contenido">
+
+  <div class="carta-contenedor">
+
+    <!-- Presentación -->
+
+    <div class="carta-presentacion">
+
+      <span class="subtitulo">
+        FATTO CON PASSIONE
+      </span>
+
+      <h2>
+        Descubre nuestros <em>sabores.</em>
+      </h2>
+
+      <div class="separador"></div>
+
+      <p>
+        Explora nuestras especialidades y encuentra
+        el platillo perfecto para disfrutar tu visita.
+      </p>
+
+    </div>
+
+
+    <!-- =====================================
+         BUSCADOR Y FILTROS
+    ====================================== -->
+
+    <div class="panel-filtros">
+
+      <div class="filtros-superiores">
+
+        <!-- Buscador -->
+
+        <div class="buscador">
+
+          <i class="bi bi-search"></i>
+
+          <input
+            type="search"
+            placeholder="Buscar un platillo..."
+            aria-label="Buscar platillos"
+            [ngModel]="busqueda()"
+            (ngModelChange)="busqueda.set($event)"
+          >
+
+          <button
+            *ngIf="busqueda()"
+            type="button"
+            class="limpiar-busqueda"
+            (click)="busqueda.set('')"
+            aria-label="Limpiar búsqueda"
+          >
+
+            <i class="bi bi-x-lg"></i>
+
+          </button>
+
+        </div>
+
+
+        <!-- Ordenar -->
+
+        <div class="ordenar">
+
+          <i class="bi bi-sort-down"></i>
+
+          <select
+            aria-label="Ordenar platillos"
+            [ngModel]="orden()"
+            (ngModelChange)="orden.set($event)"
+          >
+
+            <option value="original">
+              Orden del menú
+            </option>
+
+            <option value="menor-precio">
+              Menor precio
+            </option>
+
+            <option value="mayor-precio">
+              Mayor precio
+            </option>
+
+            <option value="nombre">
+              Nombre A-Z
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- Categorías dinámicas -->
+
+      <div class="categorias">
+
+        <button
+          type="button"
+          class="categoria"
+          [class.activa]="categoriaSeleccionada() === null"
+          [attr.aria-pressed]="categoriaSeleccionada() === null"
+          (click)="seleccionarCategoria(null)"
+        >
+
+          <i class="bi bi-grid"></i>
+
+          Todos
+
+        </button>
+
+        <button
+          *ngFor="let categoria of categorias()"
+          type="button"
+          class="categoria"
+          [class.activa]="
+            categoriaSeleccionada() === categoria.id
+          "
+          [attr.aria-pressed]="
+            categoriaSeleccionada() === categoria.id
+          "
+          (click)="seleccionarCategoria(categoria.id)"
+        >
+
+          <i
+            [ngClass]="[
+              'bi',
+              obtenerIcono(categoria.nombre)
+            ]"
+          ></i>
+
+          {{ categoria.nombre }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================
+         ESTADO DE CARGA
+    ====================================== -->
+
+    <div
+      class="estado-carta"
+      *ngIf="cargando()"
+      role="status"
+    >
+
+      <div class="cargando"></div>
+
+      <h3>Preparando nuestra carta</h3>
+
+      <p>
+        Estamos cargando nuestras especialidades...
+      </p>
+
+    </div>
+
+
+    <!-- =====================================
+         MANEJO DE ERRORES
+    ====================================== -->
+
+    <div
+      class="estado-carta"
+      *ngIf="error() && !cargando()"
+      role="alert"
+    >
+
+      <div class="estado-icono">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+      </div>
+
+      <h3>No pudimos cargar la carta</h3>
+
+      <p>{{ error() }}</p>
+
+      <button
+        type="button"
+        class="boton-principal"
+        (click)="cargarCarta()"
+      >
+
+        <i class="bi bi-arrow-clockwise"></i>
+
+        Intentar nuevamente
+
+      </button>
+
+    </div>
+
+
+    <!-- =====================================
+         RESULTADOS
+    ====================================== -->
+
+    <ng-container *ngIf="!cargando() && !error()">
+
+      <div class="resultados">
+
+        <span aria-live="polite">
+
+          <strong>{{ totalResultados() }}</strong>
+
+          {{
+            totalResultados() === 1
+              ? 'platillo disponible'
+              : 'platillos disponibles'
+          }}
+
+        </span>
+
+        <button
+          *ngIf="busqueda() || categoriaSeleccionada() !== null || orden() !== 'original'"
+          type="button"
+          class="limpiar-filtros"
+          (click)="limpiarFiltros()"
+        >
+
+          <i class="bi bi-x-circle"></i>
+
+          Limpiar filtros
+
+        </button>
+
+      </div>
+
+
+      <!-- =====================================
+           TARJETAS DE PLATILLOS
+      ====================================== -->
+
+      <div class="row g-4">
+
+        <div
+          class="col-xl-4 col-md-6"
+          *ngFor="let platillo of platillosFiltrados()"
+        >
+
+          <article class="platillo-card">
+
+            <!-- Imagen opcional -->
+
+            <div class="platillo-imagen">
+
+              <!-- Fondo para platillos sin foto -->
+
+              <div class="imagen-placeholder">
+
+                <i
+                  [ngClass]="[
+                    'bi',
+                    obtenerIcono(obtenerCategoria(platillo))
+                  ]"
+                ></i>
+
+                <span>ELEFANTE</span>
+
+                <small>CUCINA ITALIANA</small>
+
+              </div>
+
+              <img
+                *ngIf="obtenerImagen(platillo) as imagen"
+                [src]="imagen"
+                [alt]="platillo.nombre"
+                loading="lazy"
+                (error)="imagenNoDisponible($event)"
+              >
+
+              <span class="platillo-categoria">
+
+                {{ obtenerCategoria(platillo) }}
+
+              </span>
+
+            </div>
+
+
+            <!-- Información del platillo -->
+
+            <div class="platillo-contenido">
+
+              <div class="platillo-encabezado">
+
+                <h3>{{ platillo.nombre }}</h3>
+
+                <span class="platillo-precio">
+
+                  {{
+                    platillo.precio |
+                    currency:'MXN':'symbol-narrow':'1.2-2'
+                  }}
+
+                </span>
+
+              </div>
+
+              <div class="platillo-separador"></div>
+
+              <p>
+
+                {{
+                  platillo.descripcion ||
+                  'Consulta los detalles de esta especialidad durante tu visita.'
+                }}
+
+              </p>
+
+              <div class="platillo-inferior">
+
+                <i class="bi bi-fork-knife"></i>
+
+                <span>Elefante Cucina Italiana</span>
+
+                <small>MXN</small>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+
+      <!-- Sin resultados -->
+
+      <div
+        class="estado-carta"
+        *ngIf="totalResultados() === 0"
+      >
+
+        <div class="estado-icono">
+
+          <i class="bi bi-search"></i>
+
+        </div>
+
+        <h3>No encontramos platillos</h3>
+
+        <p>
+          Prueba con otra búsqueda o selecciona
+          una categoría diferente.
+        </p>
+
+        <button
+          type="button"
+          class="boton-principal"
+          (click)="limpiarFiltros()"
+        >
+
+          Ver todos los platillos
+
+        </button>
+
+      </div>
+
+    </ng-container>
+
+
+    <!-- Información adicional -->
+
+    <div class="carta-nota">
+
+      <i class="bi bi-info-circle"></i>
+
+      <p>
+        Todos los precios están expresados en pesos mexicanos.
+        Si tienes alguna alergia o restricción alimentaria,
+        consulta con nuestro personal.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     INVITACIÓN A RESERVAR
+====================================== -->
+
+<section class="carta-reservacion">
+
+  <div class="reservacion-overlay"></div>
+
+  <div class="reservacion-contenido">
+
+    <i class="bi bi-calendar2-heart"></i>
+
+    <span class="subtitulo">
+      VIVE LA EXPERIENCIA
+    </span>
+
+    <h2>
+      Tu próxima mesa <em>te espera.</em>
+    </h2>
+
+    <p>
+      Disfruta nuestros sabores en un ambiente especial.
+      Reserva tu mesa y descubre la esencia de ELEFANTE.
+    </p>
+
+    <a
+      routerLink="/reservar"
+      class="boton-principal"
+    >
+
+      <i class="bi bi-calendar2-check"></i>
+
+      Reservar una mesa
+
+      <i class="bi bi-arrow-up-right"></i>
+
+    </a>
+
+  </div>
+
+</section>

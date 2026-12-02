@@ -1,0 +1,252 @@
+<footer class="elefante-footer">
+
+  <!-- Línea decorativa superior -->
+
+  <div class="footer-linea"></div>
+
+  <!-- Contenido principal -->
+
+  <div class="footer-contenedor">
+
+    <div class="row g-5">
+
+      <!-- Identidad del restaurante -->
+
+      <div class="col-lg-4 col-md-6">
+
+        <div class="footer-marca">
+
+          <a routerLink="/" class="footer-identidad">
+
+            <img
+              src="assets/images/logo.png"
+              alt="Logotipo de Elefante"
+              class="footer-logo"
+              loading="lazy"
+            >
+
+            <div>
+
+              <h2>ELEFANTE</h2>
+
+              <span>CUCINA ITALIANA</span>
+
+            </div>
+
+          </a>
+
+          <p class="footer-descripcion">
+            Un espacio donde la pasión por la gastronomía
+            italiana, los sabores y los buenos momentos
+            se encuentran para crear experiencias
+            inolvidables.
+          </p>
+
+          <!-- Redes sociales -->
+
+          <div class="redes-sociales">
+
+            <a
+              *ngIf="restaurante.instagram"
+              [href]="restaurante.instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a
+              *ngIf="restaurante.facebook"
+              [href]="restaurante.facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <i class="bi bi-facebook"></i>
+            </a>
+
+            <a
+              *ngIf="restaurante.whatsapp"
+              [href]="restaurante.whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <i class="bi bi-whatsapp"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Navegación -->
+
+      <div class="col-lg-2 col-md-6">
+
+        <h3 class="footer-titulo">
+          Explorar
+        </h3>
+
+        <div class="footer-separador"></div>
+
+        <ul class="footer-enlaces">
+
+          <li *ngFor="let enlace of enlaces">
+
+            <a [routerLink]="enlace.ruta">
+
+              <i class="bi bi-chevron-right"></i>
+
+              {{ enlace.nombre }}
+
+            </a>
+
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- Información de contacto -->
+
+      <div class="col-lg-3 col-md-6">
+
+        <h3 class="footer-titulo">
+          Encuéntranos
+        </h3>
+
+        <div class="footer-separador"></div>
+
+        <ul class="footer-contacto">
+
+          <li>
+
+            <i class="bi bi-geo-alt"></i>
+
+            <span>
+              {{ restaurante.direccion }}
+            </span>
+
+          </li>
+
+          <li *ngIf="restaurante.telefono">
+
+            <i class="bi bi-telephone"></i>
+
+            <a [href]="'tel:' + restaurante.telefono">
+              {{ restaurante.telefono }}
+            </a>
+
+          </li>
+
+          <li *ngIf="restaurante.correo">
+
+            <i class="bi bi-envelope"></i>
+
+            <a [href]="'mailto:' + restaurante.correo">
+              {{ restaurante.correo }}
+            </a>
+
+          </li>
+
+        </ul>
+
+        <a
+          routerLink="/reservaciones"
+          class="footer-reservar"
+        >
+
+          <i class="bi bi-calendar2-check"></i>
+
+          Reservar mesa
+
+          <i class="bi bi-arrow-up-right"></i>
+
+        </a>
+
+      </div>
+
+      <!-- Horarios -->
+
+      <div class="col-lg-3 col-md-6">
+
+        <h3 class="footer-titulo">
+          Horarios
+        </h3>
+
+        <div class="footer-separador"></div>
+
+        <div class="footer-horarios">
+
+          <div
+            class="horario"
+            *ngFor="let horario of horarios"
+          >
+
+            <span class="horario-dia">
+              {{ horario.dias }}
+            </span>
+
+            <span class="horario-hora">
+              {{ horario.horario }}
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Frase decorativa -->
+
+  <div class="footer-frase">
+
+    <span class="frase-linea"></span>
+
+    <i class="bi bi-heart"></i>
+
+    <span>Fatto con passione</span>
+
+    <span class="frase-linea"></span>
+
+  </div>
+
+  <!-- Derechos reservados -->
+
+  <div class="footer-inferior">
+
+    <div class="footer-inferior-contenedor">
+
+      <p>
+        © {{ anioActual }} ELEFANTE Cucina Italiana.
+        Todos los derechos reservados.
+      </p>
+
+      <span class="footer-creditos">
+        Una experiencia auténticamente italiana.
+      </span>
+
+      <button
+        type="button"
+        class="boton-arriba"
+        (click)="regresarArriba()"
+        aria-label="Regresar al inicio de la página"
+        title="Regresar arriba"
+      >
+
+        <i class="bi bi-arrow-up"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</footer>

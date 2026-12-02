@@ -1,0 +1,1486 @@
+<div class="admin-layout">
+
+  <!-- MENÚ LATERAL -->
+
+  <app-admin-sidebar
+    [nombre]="perfil?.nombre || 'Personal'"
+    [rol]="perfil?.rol || 'empleado'">
+  </app-admin-sidebar>
+
+  <main class="dashboard">
+
+    <!-- ENCABEZADO -->
+
+    <header class="dashboard-header">
+
+      <div>
+
+        <span class="etiqueta">
+          PANEL ADMINISTRATIVO
+        </span>
+
+        <h1>
+          {{ saludo }},
+          {{ perfil?.nombre || 'Personal' }}
+        </h1>
+
+        <p>
+          Consulta las reservaciones y operaciones
+          de ELEFANTE Cucina Italiana.
+        </p>
+
+      </div>
+
+      <div class="estado-sistema">
+
+        <span class="punto-verde"></span>
+
+        Sesión activa
+
+      </div>
+
+    </header>
+
+    <!-- MENSAJE DE OPERACIÓN EXITOSA -->
+
+    <div
+      class="mensaje-operacion"
+      *ngIf="mensajeExito"
+      role="status">
+
+      <i class="bi bi-check-circle-fill"></i>
+
+      <span>{{ mensajeExito }}</span>
+
+      <button
+        type="button"
+        aria-label="Cerrar mensaje"
+        (click)="mensajeExito = ''">
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+    <!-- CARGANDO -->
+
+    <div
+      *ngIf="cargando"
+      class="estado-carga">
+
+      <div class="spinner"></div>
+
+      <p>Cargando reservaciones...</p>
+
+    </div>
+
+    <!-- MENSAJE DE ERROR -->
+
+    <div
+      *ngIf="error"
+      class="mensaje-error"
+      role="alert">
+
+      <i class="bi bi-exclamation-circle"></i>
+
+      <p>{{ error }}</p>
+
+      <button
+        type="button"
+        (click)="cargarDashboard()">
+
+        Reintentar
+
+      </button>
+
+    </div>
+
+    <!-- =====================================
+         PRÓXIMA RESERVACIÓN
+    ====================================== -->
+
+    <section
+      *ngIf="datos as d"
+      class="proxima-reservacion">
+
+      <div class="proxima-encabezado">
+
+        <div>
+
+          <span class="proxima-etiqueta">
+            AGENDA DEL RESTAURANTE
+          </span>
+
+          <h2>Próxima reservación</h2>
+
+        </div>
+
+        <div class="proxima-icono">
+
+          <i class="bi bi-calendar-event"></i>
+
+        </div>
+
+      </div>
+
+      <ng-container
+        *ngIf="d.proximaReservacion as reserva; else sinProxima">
+
+        <!-- TIEMPO RESTANTE -->
+
+        <div class="proxima-tiempo">
+
+          <span class="punto-proxima"></span>
+
+          {{ tiempoProximaReservacion }}
+
+        </div>
+
+        <!-- CLIENTE SELECCIONABLE -->
+
+        <div class="proxima-cliente">
+
+          <div class="proxima-avatar">
+
+            {{ reserva.nombre.charAt(0).toUpperCase() }}
+
+          </div>
+
+          <div>
+
+            <small>CLIENTE</small>
+
+            <h3>
+
+              <button
+                type="button"
+                class="proxima-cliente-boton"
+                (click)="abrirReservacion(reserva)">
+
+                {{ reserva.nombre }}
+
+                <i class="bi bi-chevron-right"></i>
+
+              </button>
+
+            </h3>
+
+            <span
+              class="estado-reserva"
+              [ngClass]="reserva.estado">
+
+              <i
+                [ngClass]="[
+                  'bi',
+                  obtenerIconoEstado(reserva.estado)
+                ]">
+              </i>
+
+              {{ obtenerEstado(reserva.estado) }}
+
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- DETALLES -->
+
+        <div class="proxima-detalles">
+
+          <div class="proxima-dato">
+
+            <i class="bi bi-calendar3"></i>
+
+            <div>
+
+              <small>Fecha</small>
+
+              <strong>
+                {{ formatearFecha(reserva.fecha) }}
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="proxima-dato">
+
+            <i class="bi bi-clock"></i>
+
+            <div>
+
+              <small>Horario de llegada</small>
+
+              <strong>
+                {{ formatearHora(reserva.hora) }} hrs
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="proxima-dato">
+
+            <i class="bi bi-people"></i>
+
+            <div>
+
+              <small>Invitados</small>
+
+              <strong>
+
+                {{ reserva.personas }}
+
+                {{
+                  reserva.personas === 1
+                    ? 'persona'
+                    : 'personas'
+                }}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="proxima-dato">
+
+            <i class="bi bi-grid-3x3-gap"></i>
+
+            <div>
+
+              <small>Mesa seleccionada</small>
+
+              <strong>
+
+                {{
+                  reserva.mesas?.numero != null
+                    ? 'Mesa ' + reserva.mesas?.numero
+                    : 'Sin información'
+                }}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="proxima-dato proxima-salon">
+
+            <i class="bi bi-building"></i>
+
+            <div>
+
+              <small>Salón seleccionado</small>
+
+              <strong>
+
+                {{
+                  reserva.mesas?.salones?.nombre
+                    || 'Salón no identificado'
+                }}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </ng-container>
+
+      <!-- SIN PRÓXIMAS RESERVACIONES -->
+
+      <ng-template #sinProxima>
+
+        <div class="proxima-vacia">
+
+          <i class="bi bi-calendar-check"></i>
+
+          <h3>No hay próximas reservaciones</h3>
+
+          <p>
+            Las nuevas reservaciones aparecerán
+            automáticamente en este apartado.
+          </p>
+
+        </div>
+
+      </ng-template>
+
+    </section>
+
+    <!-- =====================================
+         SELECTOR DE FECHA
+    ====================================== -->
+
+    <section class="barra-fecha">
+
+      <div>
+
+        <span class="fecha-etiqueta">
+          RESUMEN DE OPERACIONES
+        </span>
+
+        <h2>{{ fechaFormateada }}</h2>
+
+      </div>
+
+      <div class="controles-fecha">
+
+        <input
+          type="date"
+          aria-label="Consultar reservaciones por fecha"
+          [(ngModel)]="fecha"
+          (change)="cargarDashboard()">
+
+        <button
+          type="button"
+          class="btn-secundario"
+          (click)="seleccionarHoy()">
+
+          Hoy
+
+        </button>
+
+        <button
+          type="button"
+          class="btn-actualizar"
+          (click)="cargarDashboard()"
+          [disabled]="cargando"
+          aria-label="Actualizar reservaciones">
+
+          <i
+            class="bi bi-arrow-clockwise"
+            [class.girando]="cargando">
+          </i>
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <ng-container *ngIf="datos as d">
+
+      <!-- =====================================
+           ESTADÍSTICAS PRINCIPALES
+      ====================================== -->
+
+      <section class="estadisticas">
+
+        <!-- RESERVACIONES -->
+
+        <article class="tarjeta-estadistica">
+
+          <div class="tarjeta-superior">
+
+            <span>Reservaciones activas</span>
+
+            <div class="icono-estadistica dorado">
+
+              <i class="bi bi-calendar-check"></i>
+
+            </div>
+
+          </div>
+
+          <strong>{{ d.totalReservaciones }}</strong>
+
+          <small>
+            Confirmadas, pendientes y en servicio
+          </small>
+
+        </article>
+
+        <!-- INVITADOS -->
+
+        <article class="tarjeta-estadistica">
+
+          <div class="tarjeta-superior">
+
+            <span>Invitados</span>
+
+            <div class="icono-estadistica verde">
+
+              <i class="bi bi-people"></i>
+
+            </div>
+
+          </div>
+
+          <strong>{{ d.totalInvitados }}</strong>
+
+          <small>Personas con reservación activa</small>
+
+        </article>
+
+        <!-- MESAS RESERVADAS -->
+
+        <article class="tarjeta-estadistica">
+
+          <div class="tarjeta-superior">
+
+            <span>Mesas reservadas</span>
+
+            <div class="icono-estadistica naranja">
+
+              <i class="bi bi-grid-3x3-gap"></i>
+
+            </div>
+
+          </div>
+
+          <strong>{{ d.mesasReservadas }}</strong>
+
+          <small>Con reservación activa en la fecha</small>
+
+        </article>
+
+        <!-- MESAS ACTIVAS -->
+
+        <article class="tarjeta-estadistica">
+
+          <div class="tarjeta-superior">
+
+            <span>Mesas activas</span>
+
+            <div class="icono-estadistica azul">
+
+              <i class="bi bi-building"></i>
+
+            </div>
+
+          </div>
+
+          <strong>{{ d.mesasActivas }}</strong>
+
+          <small>Total de mesas del restaurante</small>
+
+        </article>
+
+      </section>
+
+      <!-- =====================================
+           ESTADOS DE LAS RESERVACIONES
+      ====================================== -->
+
+      <section class="resumen-estados">
+
+        <div class="estado-item">
+
+          <span class="indicador confirmado"></span>
+
+          <span>Confirmadas</span>
+
+          <strong>{{ d.confirmadas }}</strong>
+
+        </div>
+
+        <div class="estado-item">
+
+          <span class="indicador pendiente"></span>
+
+          <span>Pendientes</span>
+
+          <strong>{{ d.pendientes }}</strong>
+
+        </div>
+
+        <div class="estado-item">
+
+          <span class="indicador en-servicio"></span>
+
+          <span>En servicio</span>
+
+          <strong>{{ d.enServicio }}</strong>
+
+        </div>
+
+        <div class="estado-item">
+
+          <span class="indicador finalizado"></span>
+
+          <span>Finalizadas</span>
+
+          <strong>{{ d.finalizadas }}</strong>
+
+        </div>
+
+        <div class="estado-item">
+
+          <span class="indicador cancelado"></span>
+
+          <span>Canceladas</span>
+
+          <strong>{{ d.canceladas }}</strong>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           CONTROL DE OCUPACIÓN ACTUAL
+      ====================================== -->
+
+      <section class="control-ocupacion">
+
+        <div class="ocupacion-encabezado">
+
+          <span>CONTROL DEL RESTAURANTE</span>
+
+          <h2>Ocupación actual</h2>
+
+          <p>
+            Consulta los clientes que se encuentran
+            en el restaurante y administra la
+            liberación de sus mesas.
+          </p>
+
+        </div>
+
+        <div class="ocupacion-grid">
+
+          <!-- MESAS OCUPADAS -->
+
+          <article class="ocupacion-card ocupadas">
+
+            <i class="bi bi-people-fill"></i>
+
+            <span>Mesas ocupadas</span>
+
+            <strong>{{ totalMesasOcupadas }}</strong>
+
+            <small>
+              Clientes actualmente en servicio
+            </small>
+
+          </article>
+
+          <!-- MESAS SIN OCUPAR -->
+
+          <article class="ocupacion-card libres">
+
+            <i class="bi bi-grid"></i>
+
+            <span>Mesas sin ocupar</span>
+
+            <strong>{{ totalMesasLibres }}</strong>
+
+            <small>
+              Sin clientes en servicio
+            </small>
+
+          </article>
+
+          <!-- VISITAS FINALIZADAS -->
+
+          <article class="ocupacion-card finalizadas">
+
+            <i class="bi bi-check-all"></i>
+
+            <span>Visitas finalizadas</span>
+
+            <strong>{{ totalFinalizadas }}</strong>
+
+            <small>
+              Correspondientes al día seleccionado
+            </small>
+
+          </article>
+
+        </div>
+
+        <!-- LISTA DE CLIENTES EN SERVICIO -->
+
+        <div class="ocupacion-lista">
+
+          <h3>Clientes actualmente en servicio</h3>
+
+          <div
+            class="ocupacion-vacia"
+            *ngIf="mesasOcupadas.length === 0">
+
+            <i class="bi bi-cup-hot"></i>
+
+            <p>
+              No hay clientes en servicio.
+            </p>
+
+          </div>
+
+          <article
+            class="cliente-en-servicio"
+            *ngFor="let cliente of mesasOcupadas">
+
+            <button
+              type="button"
+              class="cliente-boton"
+              (click)="abrirReservacion(cliente)">
+
+              <span class="cliente-avatar">
+
+                <i class="bi bi-person-check-fill"></i>
+
+              </span>
+
+              <span class="cliente-informacion">
+
+                <strong>{{ cliente.nombre }}</strong>
+
+                <small>
+
+                  Mesa {{ cliente.mesas?.numero || '—' }}
+
+                  ·
+
+                  {{
+                    cliente.mesas?.salones?.nombre
+                      || 'Sin salón'
+                  }}
+
+                </small>
+
+                <small>
+
+                  {{ cliente.personas }}
+
+                  {{
+                    cliente.personas === 1
+                      ? 'persona'
+                      : 'personas'
+                  }}
+
+                </small>
+
+                <small>
+
+                  Llegada:
+
+                  {{ formatearRegistro(cliente.llegada_en) }}
+
+                </small>
+
+              </span>
+
+              <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+            <div class="tiempo-ocupacion">
+
+              <i class="bi bi-clock"></i>
+
+              {{ tiempoOcupacion(cliente.llegada_en) }}
+
+            </div>
+
+            <span class="estado-reserva en_servicio">
+
+              <i class="bi bi-person-check"></i>
+
+              En servicio
+
+            </span>
+
+          </article>
+
+        </div>
+
+        <div
+          class="aviso-ocupacion"
+          *ngIf="mesasOcupadas.length > 0">
+
+          <i class="bi bi-info-circle"></i>
+
+          <p>
+            Las mesas en servicio permanecerán ocupadas
+            hasta que un administrador registre la salida
+            del cliente.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           RESERVACIONES DEL DÍA
+      ====================================== -->
+
+      <section class="panel">
+
+        <div class="panel-header">
+
+          <div>
+
+            <span class="etiqueta">
+              AGENDA
+            </span>
+
+            <h2>Reservaciones del día</h2>
+
+            <p class="instruccion-gestion">
+
+              <i class="bi bi-info-circle"></i>
+
+              Selecciona el nombre de un cliente
+              para gestionar su reservación.
+
+            </p>
+
+          </div>
+
+          <span class="total-registros">
+
+            {{ d.reservaciones.length }}
+
+            {{
+              d.reservaciones.length === 1
+                ? 'reservación'
+                : 'reservaciones'
+            }}
+
+          </span>
+
+        </div>
+
+        <!-- SIN RESERVACIONES -->
+
+        <div
+          *ngIf="d.reservaciones.length === 0"
+          class="sin-datos">
+
+          <i class="bi bi-calendar-x"></i>
+
+          <h3>No hay reservaciones</h3>
+
+          <p>
+            No existen reservaciones registradas
+            para la fecha seleccionada.
+          </p>
+
+        </div>
+
+        <!-- TABLA DE RESERVACIONES -->
+
+        <div
+          *ngIf="d.reservaciones.length > 0"
+          class="tabla-contenedor">
+
+          <table class="tabla-reservaciones">
+
+            <thead>
+
+              <tr>
+
+                <th>Cliente</th>
+
+                <th>Hora</th>
+
+                <th>Personas</th>
+
+                <th>Mesa</th>
+
+                <th>Salón</th>
+
+                <th>Estado</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              <tr
+                *ngFor="let reserva of d.reservaciones"
+                [class.fila-proxima]="
+                  reserva.id === d.proximaReservacion?.id
+                "
+                [class.fila-en-servicio]="
+                  reserva.estado === 'en_servicio'
+                "
+                [class.fila-finalizada]="
+                  reserva.estado === 'finalizada'
+                ">
+
+                <!-- CLIENTE SELECCIONABLE -->
+
+                <td data-label="Cliente">
+
+                  <button
+                    type="button"
+                    class="cliente-boton"
+                    (click)="abrirReservacion(reserva)">
+
+                    <span class="cliente-avatar">
+
+                      {{
+                        reserva.nombre.charAt(0).toUpperCase()
+                      }}
+
+                    </span>
+
+                    <span class="cliente-informacion">
+
+                      <strong>{{ reserva.nombre }}</strong>
+
+                      <small
+                        *ngIf="
+                          reserva.id === d.proximaReservacion?.id
+                        "
+                        class="etiqueta-proxima">
+
+                        Próxima llegada
+
+                      </small>
+
+                      <small
+                        *ngIf="reserva.estado === 'en_servicio'">
+
+                        En mesa:
+
+                        {{ tiempoOcupacion(reserva.llegada_en) }}
+
+                      </small>
+
+                      <small
+                        *ngIf="reserva.estado === 'finalizada'">
+
+                        Visita finalizada
+
+                      </small>
+
+                      <small
+                        *ngIf="
+                          reserva.estado !== 'en_servicio' &&
+                          reserva.estado !== 'finalizada' &&
+                          reserva.id !== d.proximaReservacion?.id
+                        ">
+
+                        Gestionar reservación
+
+                      </small>
+
+                    </span>
+
+                    <i class="bi bi-chevron-right"></i>
+
+                  </button>
+
+                </td>
+
+                <!-- HORA -->
+
+                <td data-label="Hora">
+
+                  {{ formatearHora(reserva.hora) }} hrs
+
+                </td>
+
+                <!-- PERSONAS -->
+
+                <td data-label="Personas">
+
+                  <i class="bi bi-person"></i>
+
+                  {{ reserva.personas }}
+
+                </td>
+
+                <!-- MESA -->
+
+                <td data-label="Mesa">
+
+                  {{
+                    reserva.mesas?.numero != null
+                      ? 'Mesa ' + reserva.mesas?.numero
+                      : '—'
+                  }}
+
+                </td>
+
+                <!-- SALÓN -->
+
+                <td data-label="Salón">
+
+                  <span class="nombre-salon">
+
+                    {{
+                      reserva.mesas?.salones?.nombre
+                        || 'Salón no identificado'
+                    }}
+
+                  </span>
+
+                </td>
+
+                <!-- ESTADO -->
+
+                <td data-label="Estado">
+
+                  <span
+                    class="estado-reserva"
+                    [ngClass]="reserva.estado">
+
+                    <i
+                      [ngClass]="[
+                        'bi',
+                        obtenerIconoEstado(reserva.estado)
+                      ]">
+                    </i>
+
+                    {{ obtenerEstado(reserva.estado) }}
+
+                  </span>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <!-- =====================================
+           RESERVACIONES POR SALÓN
+      ====================================== -->
+
+      <section class="panel">
+
+        <div class="panel-header">
+
+          <div>
+
+            <span class="etiqueta">
+              DISTRIBUCIÓN DEL RESTAURANTE
+            </span>
+
+            <h2>Reservaciones por salón</h2>
+
+          </div>
+
+          <i class="bi bi-bar-chart icono-panel"></i>
+
+        </div>
+
+        <!-- SIN SALONES -->
+
+        <div
+          *ngIf="d.salones.length === 0"
+          class="sin-datos">
+
+          <i class="bi bi-building"></i>
+
+          <p>No hay información de los salones.</p>
+
+        </div>
+
+        <!-- DISTRIBUCIÓN -->
+
+        <div class="distribucion-salones">
+
+          <article
+            class="salon-estadistica"
+            *ngFor="let salon of d.salones">
+
+            <div class="salon-informacion">
+
+              <span>
+
+                <i class="bi bi-building"></i>
+
+                {{ salon.nombre }}
+
+              </span>
+
+              <strong>
+
+                {{ salon.reservaciones }}
+
+              </strong>
+
+            </div>
+
+            <div
+              class="barra-progreso"
+              role="progressbar"
+              [attr.aria-label]="salon.nombre"
+              [attr.aria-valuenow]="salon.porcentaje"
+              aria-valuemin="0"
+              aria-valuemax="100">
+
+              <div
+                class="barra-valor"
+                [style.width.%]="salon.porcentaje">
+              </div>
+
+            </div>
+
+            <small>
+
+              {{ salon.porcentaje }}% de reservaciones activas
+
+            </small>
+
+          </article>
+
+        </div>
+
+      </section>
+
+    </ng-container>
+
+    <!-- =====================================
+         PIE DE PÁGINA
+    ====================================== -->
+
+    <footer class="dashboard-footer">
+
+      <div class="actualizacion-automatica">
+
+        <span class="punto-verde"></span>
+
+        Actualización automática cada minuto
+
+      </div>
+
+      <p>
+
+        ELEFANTE Cucina Italiana · Sistema administrativo
+
+      </p>
+
+    </footer>
+
+  </main>
+
+</div>
+
+<!-- =====================================
+     MODAL DE GESTIÓN DE RESERVACIONES
+====================================== -->
+
+<ng-container *ngIf="modalReservacion">
+
+  <div
+    class="gestion-overlay"
+    *ngIf="reservaSeleccionada as reserva"
+    (click)="cerrarReservacion()">
+
+    <div
+      class="gestion-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-gestion"
+      (click)="$event.stopPropagation()"
+      (keydown.escape)="cerrarReservacion()">
+
+      <!-- ENCABEZADO -->
+
+      <div class="gestion-header">
+
+        <div>
+
+          <span>ELEFANTE CUCINA ITALIANA</span>
+
+          <h2 id="titulo-gestion">
+
+            Gestionar reservación
+
+          </h2>
+
+        </div>
+
+        <button
+          type="button"
+          class="gestion-cerrar"
+          aria-label="Cerrar ventana"
+          [disabled]="actualizandoEstado"
+          (click)="cerrarReservacion()">
+
+          <i class="bi bi-x-lg"></i>
+
+        </button>
+
+      </div>
+
+      <!-- INFORMACIÓN DEL CLIENTE -->
+
+      <div class="gestion-cliente">
+
+        <div class="gestion-avatar">
+
+          <i
+            [ngClass]="[
+              'bi',
+              reserva.estado === 'en_servicio'
+                ? 'bi-person-check-fill'
+                : 'bi-person'
+            ]">
+          </i>
+
+        </div>
+
+        <h3>{{ reserva.nombre }}</h3>
+
+        <span
+          class="estado-reserva"
+          [ngClass]="reserva.estado">
+
+          <i
+            [ngClass]="[
+              'bi',
+              obtenerIconoEstado(reserva.estado)
+            ]">
+          </i>
+
+          {{ obtenerEstado(reserva.estado) }}
+
+        </span>
+
+      </div>
+
+      <!-- DATOS DE LA RESERVACIÓN -->
+
+      <div class="gestion-datos">
+
+        <!-- FECHA -->
+
+        <div>
+
+          <i class="bi bi-calendar3"></i>
+
+          <span>Fecha</span>
+
+          <strong>
+
+            {{ formatearFecha(reserva.fecha) }}
+
+          </strong>
+
+        </div>
+
+        <!-- HORARIO -->
+
+        <div>
+
+          <i class="bi bi-clock"></i>
+
+          <span>Horario reservado</span>
+
+          <strong>
+
+            {{ formatearHora(reserva.hora) }} hrs
+
+          </strong>
+
+        </div>
+
+        <!-- PERSONAS -->
+
+        <div>
+
+          <i class="bi bi-people"></i>
+
+          <span>Invitados</span>
+
+          <strong>
+
+            {{ reserva.personas }}
+
+            {{
+              reserva.personas === 1
+                ? 'persona'
+                : 'personas'
+            }}
+
+          </strong>
+
+        </div>
+
+        <!-- MESA -->
+
+        <div>
+
+          <i class="bi bi-grid"></i>
+
+          <span>Mesa asignada</span>
+
+          <strong>
+
+            {{
+              reserva.mesas?.numero != null
+                ? 'Mesa ' + reserva.mesas?.numero
+                : 'Sin información'
+            }}
+
+          </strong>
+
+        </div>
+
+        <!-- SALÓN -->
+
+        <div class="dato-completo">
+
+          <i class="bi bi-geo-alt"></i>
+
+          <span>Salón</span>
+
+          <strong>
+
+            {{
+              reserva.mesas?.salones?.nombre
+                || 'Salón no identificado'
+            }}
+
+          </strong>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================
+           REGISTRO DE LLEGADA
+      ====================================== -->
+
+      <div
+        class="registro-llegada"
+        *ngIf="reserva.llegada_en">
+
+        <i class="bi bi-person-check-fill"></i>
+
+        <div>
+
+          <span>Llegada registrada</span>
+
+          <strong>
+
+            {{ formatearRegistro(reserva.llegada_en) }}
+
+          </strong>
+
+          <small *ngIf="reserva.estado === 'en_servicio'">
+
+            Tiempo en la mesa:
+
+            {{ tiempoOcupacion(reserva.llegada_en) }}
+
+          </small>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================
+           REGISTRO DE SALIDA
+      ====================================== -->
+
+      <div
+        class="registro-salida"
+        *ngIf="reserva.salida_en">
+
+        <i class="bi bi-check-all"></i>
+
+        <div>
+
+          <span>Salida registrada</span>
+
+          <strong>
+
+            {{ formatearRegistro(reserva.salida_en) }}
+
+          </strong>
+
+        </div>
+
+      </div>
+
+      <!-- AVISO DE RESERVACIÓN CONFIRMADA -->
+
+      <div
+        class="aviso-ocupacion"
+        *ngIf="
+          reserva.estado === 'confirmada' ||
+          reserva.estado === 'pendiente'
+        ">
+
+        <i class="bi bi-info-circle"></i>
+
+        <p>
+          Registra la llegada únicamente cuando el cliente
+          se encuentre en el restaurante y vaya a ocupar
+          su mesa.
+        </p>
+
+      </div>
+
+      <!-- AVISO DE MESA OCUPADA -->
+
+      <div
+        class="aviso-ocupacion"
+        *ngIf="reserva.estado === 'en_servicio'">
+
+        <i class="bi bi-lock-fill"></i>
+
+        <p>
+          Esta mesa se encuentra ocupada y permanecerá
+          bloqueada hasta que registres la salida
+          del cliente.
+        </p>
+
+      </div>
+
+      <!-- AVISO DE VISITA FINALIZADA -->
+
+      <div
+        class="registro-salida"
+        *ngIf="reserva.estado === 'finalizada'">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        <div>
+
+          <strong>Visita finalizada</strong>
+
+          <span>
+            La ocupación de esta reservación ha terminado.
+            El registro se conserva en el historial.
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- AVISO DE RESERVACIÓN CANCELADA -->
+
+      <div
+        class="gestion-error"
+        *ngIf="reserva.estado === 'cancelada'">
+
+        <i class="bi bi-x-circle"></i>
+
+        Esta reservación fue cancelada y no permite
+        registrar llegadas.
+
+      </div>
+
+      <!-- AVISO DE FECHA DIFERENTE -->
+
+      <div
+        class="aviso-ocupacion"
+        *ngIf="
+          esAdministrador &&
+          reserva.fecha !== obtenerFechaActual() &&
+          (
+            reserva.estado === 'confirmada' ||
+            reserva.estado === 'pendiente'
+          )
+        ">
+
+        <i class="bi bi-calendar-event"></i>
+
+        <p>
+          Solo puedes registrar la llegada de clientes
+          cuya reservación corresponda al día actual.
+        </p>
+
+      </div>
+
+      <!-- ERROR DE OPERACIÓN -->
+
+      <div
+        class="gestion-error"
+        *ngIf="errorModal"
+        role="alert">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        {{ errorModal }}
+
+      </div>
+
+      <!-- =====================================
+           ACCIONES DEL ADMINISTRADOR
+      ====================================== -->
+
+      <div class="gestion-acciones">
+
+        <!-- REGISTRAR LLEGADA -->
+
+        <button
+          type="button"
+          class="btn-llegada"
+          *ngIf="puedeRegistrarLlegada"
+          [disabled]="actualizandoEstado"
+          (click)="registrarLlegada()">
+
+          <i class="bi bi-person-check-fill"></i>
+
+          {{
+            actualizandoEstado
+              ? 'Registrando llegada...'
+              : 'Registrar llegada del cliente'
+          }}
+
+        </button>
+
+        <!-- FINALIZAR Y LIBERAR MESA -->
+
+        <button
+          type="button"
+          class="btn-liberar"
+          *ngIf="puedeLiberarMesa"
+          [disabled]="actualizandoEstado"
+          (click)="liberarMesa()">
+
+          <i class="bi bi-box-arrow-right"></i>
+
+          {{
+            actualizandoEstado
+              ? 'Liberando mesa...'
+              : 'Finalizar visita y liberar mesa'
+          }}
+
+        </button>
+
+        <!-- PERMISOS -->
+
+        <div
+          class="aviso-ocupacion"
+          *ngIf="!esAdministrador">
+
+          <i class="bi bi-shield-lock"></i>
+
+          <p>
+            Solo los administradores pueden registrar
+            llegadas y liberar mesas.
+          </p>
+
+        </div>
+
+        <!-- CERRAR -->
+
+        <button
+          type="button"
+          class="btn-cerrar-gestion"
+          [disabled]="actualizandoEstado"
+          (click)="cerrarReservacion()">
+
+          Cerrar
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ng-container>

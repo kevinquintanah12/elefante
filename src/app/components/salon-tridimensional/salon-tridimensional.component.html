@@ -1,0 +1,200 @@
+<section class="visor-tridimensional">
+
+  <div class="encabezado-visor">
+
+    <span class="etiqueta">
+      EXPERIENCIA INTERACTIVA
+    </span>
+
+    <h3>Encuentra tu mesa ideal</h3>
+
+    <p>
+      Explora el espacio y selecciona
+      una de las mesas disponibles.
+    </p>
+
+  </div>
+
+  <!-- ESCENARIO 3D -->
+
+  <div class="escenario">
+
+    <div
+      #contenedor3d
+      class="contenedor-3d"
+      [class.oculto]="!!error3d">
+    </div>
+
+    <div
+      class="indicador-3d"
+      *ngIf="!error3d">
+
+      <i class="bi bi-box"></i>
+
+      Vista 3D · 360°
+
+    </div>
+
+    <div
+      class="tipo-salon"
+      *ngIf="!error3d">
+
+      <i
+        class="bi"
+        [class.bi-sun]="salon?.id === 2"
+        [class.bi-house]="salon?.id !== 2">
+      </i>
+
+      {{ salon?.id === 2 ? 'Rooftop' : 'Interior' }}
+
+    </div>
+
+    <!-- ZOOM -->
+
+    <div
+      class="controles-zoom"
+      *ngIf="!error3d">
+
+      <button
+        type="button"
+        aria-label="Acercar"
+        (click)="acercar()">
+
+        +
+
+      </button>
+
+      <button
+        type="button"
+        aria-label="Alejar"
+        (click)="alejar()">
+
+        −
+
+      </button>
+
+    </div>
+
+    <!-- ERROR -->
+
+    <div
+      class="error-3d"
+      *ngIf="error3d"
+      role="alert">
+
+      <i class="bi bi-exclamation-circle"></i>
+
+      <p>{{ error3d }}</p>
+
+    </div>
+
+  </div>
+
+  <!-- CONTROLES -->
+
+  <div class="controles" *ngIf="!error3d">
+
+    <button
+      type="button"
+      [class.activo]="rotacionAutomatica"
+      [attr.aria-pressed]="rotacionAutomatica"
+      (click)="alternarRotacion()">
+
+      <i
+        class="bi"
+        [class.bi-pause-circle]="rotacionAutomatica"
+        [class.bi-arrow-repeat]="!rotacionAutomatica">
+      </i>
+
+      {{
+        rotacionAutomatica
+          ? 'Detener giro'
+          : 'Girar espacio'
+      }}
+
+    </button>
+
+    <button
+      type="button"
+      (click)="reiniciarVista()">
+
+      <i class="bi bi-arrow-counterclockwise"></i>
+
+      Reiniciar vista
+
+    </button>
+
+  </div>
+
+  <!-- LEYENDA -->
+
+  <div class="leyenda">
+
+    <span>
+      <i class="punto disponible"></i>
+      Disponible
+    </span>
+
+    <span>
+      <i class="punto ocupada"></i>
+      Reservada
+    </span>
+
+    <span>
+      <i class="punto insuficiente"></i>
+      Capacidad insuficiente
+    </span>
+
+    <span>
+      <i class="punto seleccionada"></i>
+      Seleccionada
+    </span>
+
+  </div>
+
+  <!-- INSTRUCCIONES -->
+
+  <div class="instrucciones" *ngIf="!error3d">
+
+    <div>
+
+      <i class="bi bi-hand-index-thumb"></i>
+
+      <span>
+        Arrastra para girar
+      </span>
+
+    </div>
+
+    <div>
+
+      <i class="bi bi-arrows-angle-expand"></i>
+
+      <span>
+        Pellizca o usa los botones para acercar
+      </span>
+
+    </div>
+
+    <div>
+
+      <i class="bi bi-check-circle"></i>
+
+      <span>
+        Toca una mesa verde para seleccionarla
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- NOTA -->
+
+  <p class="nota">
+
+    Representación tridimensional ilustrativa del espacio.
+    La decoración y distribución pueden variar.
+
+  </p>
+
+</section>

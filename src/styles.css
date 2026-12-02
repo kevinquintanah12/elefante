@@ -1,0 +1,85 @@
+/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --negro: #222421;
+  --marfil: #F8F5EE;
+  --beige: #C9BBA7;
+  --madera: #79583D;
+  --dorado: #B49A62;
+  --olivo: #626B50;
+  --blanco: #FFFFFF;
+
+  --font-titulos: 'Cormorant Garamond', Georgia, serif;
+  --font-texto: 'Montserrat', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--marfil);
+  color: var(--negro);
+  font-family: var(--font-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-titulos);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--marfil);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dorado);
+  border-radius: 5px;
+}
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
+}
+
+body:has(.gestion-overlay) {
+  overflow: hidden;
+}

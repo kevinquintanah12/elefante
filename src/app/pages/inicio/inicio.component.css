@@ -1,0 +1,908 @@
+:host {
+  display: block;
+}
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+.contenedor {
+  width: 90%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.seccion {
+  padding: 100px 0;
+}
+
+.subtitulo {
+  display: block;
+  margin-bottom: 18px;
+
+  color: var(--madera);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.separador {
+  width: 65px;
+  height: 2px;
+
+  margin: 25px 0;
+
+  background: var(--dorado);
+}
+
+/* =========================================
+   HERO PRINCIPAL
+========================================= */
+
+.hero {
+  position: relative;
+
+  min-height: 80vh;
+  padding: 70px 20px 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-image: url('/assets/images/fachada.png');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  color: var(--marfil);
+
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 18, 0.45),
+    rgba(20, 20, 18, 0.80)
+  );
+}
+
+.hero-contenido {
+  position: relative;
+  z-index: 2;
+
+  max-width: 1000px;
+
+  text-align: center;
+
+  animation: aparecer 1.1s ease both;
+}
+
+.hero-etiqueta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  margin-bottom: 25px;
+
+  color: var(--dorado);
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.hero-etiqueta span {
+  width: 35px;
+  height: 1px;
+
+  background: var(--dorado);
+}
+
+.hero-logo {
+  width: 145px;
+  height: 145px;
+
+  margin-bottom: 25px;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  border: 2px solid var(--dorado);
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 {
+  margin-bottom: 25px;
+
+  font-family: var(--font-titulos);
+  font-size: clamp(45px, 6vw, 88px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.hero h1 em {
+  color: var(--dorado);
+  font-weight: 400;
+}
+
+.hero p {
+  max-width: 650px;
+
+  margin: 0 auto 35px;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  font-size: 15px;
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+.hero-botones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.btn-dorado,
+.btn-transparente,
+.btn-oscuro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  min-height: 55px;
+  padding: 16px 25px;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.btn-dorado {
+  background: var(--dorado);
+  border: 1px solid var(--dorado);
+  color: var(--negro);
+}
+
+.btn-dorado:hover {
+  background: #d0b780;
+  border-color: #d0b780;
+  color: var(--negro);
+
+  transform: translateY(-3px);
+}
+
+.btn-transparente {
+  background: transparent;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+
+  color: var(--marfil);
+}
+
+.btn-transparente:hover {
+  background: var(--marfil);
+  color: var(--negro);
+
+  transform: translateY(-3px);
+}
+
+.btn-oscuro {
+  background: var(--negro);
+  border: 1px solid var(--negro);
+
+  color: var(--marfil);
+}
+
+.btn-oscuro:hover {
+  background: var(--dorado);
+  border-color: var(--dorado);
+
+  color: var(--negro);
+
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   INDICADOR DE DESPLAZAMIENTO
+========================================= */
+
+.hero-scroll {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+
+  z-index: 3;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--marfil);
+  text-decoration: none;
+}
+
+.hero-scroll span {
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.hero-scroll i {
+  font-size: 20px;
+
+  animation: flotar 2s infinite;
+}
+
+/* =========================================
+   NUESTRA ESENCIA
+========================================= */
+
+.nosotros {
+  background: var(--marfil);
+
+  scroll-margin-top: 140px;
+}
+
+.imagen-editorial {
+  position: relative;
+
+  padding: 15px 15px 15px 0;
+}
+
+.imagen-editorial img {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  height: 500px;
+
+  object-fit: cover;
+}
+
+.imagen-marco {
+  position: absolute;
+  inset: 0 0 0 25px;
+
+  border: 1px solid var(--dorado);
+}
+
+.imagen-etiqueta {
+  position: absolute;
+  bottom: 35px;
+  left: -10px;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 18px 25px;
+
+  background: var(--negro);
+  color: var(--dorado);
+
+  font-family: var(--font-titulos);
+  font-size: 21px;
+}
+
+.contenido-editorial {
+  padding: 15px 20px;
+}
+
+.contenido-editorial h2,
+.encabezado-seccion h2 {
+  font-family: var(--font-titulos);
+
+  font-size: clamp(38px, 4vw, 62px);
+  font-weight: 500;
+  line-height: 1.1;
+
+  color: var(--negro);
+}
+
+.contenido-editorial h2 em,
+.encabezado-seccion h2 em {
+  display: block;
+
+  color: var(--madera);
+  font-weight: 400;
+}
+
+.contenido-editorial p {
+  margin-bottom: 20px;
+
+  color: #66645f;
+
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.enlace-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+
+  padding-bottom: 8px;
+  margin-top: 15px;
+
+  border-bottom: 1px solid var(--dorado);
+
+  color: var(--madera);
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-decoration: none;
+
+  transition: gap 0.3s ease;
+}
+
+.enlace-editorial:hover {
+  gap: 30px;
+  color: var(--negro);
+}
+
+/* =========================================
+   CARACTERÍSTICAS
+========================================= */
+
+.caracteristicas {
+  padding: 65px 0;
+
+  background: var(--negro);
+}
+
+.caracteristica {
+  height: 100%;
+
+  padding: 25px 20px;
+
+  text-align: center;
+  color: var(--marfil);
+}
+
+.caracteristica-icono {
+  width: 70px;
+  height: 70px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(180, 154, 98, 0.5);
+  border-radius: 50%;
+
+  color: var(--dorado);
+  font-size: 30px;
+
+  transition: all 0.3s ease;
+}
+
+.caracteristica:hover .caracteristica-icono {
+  background: var(--dorado);
+  color: var(--negro);
+
+  transform: translateY(-5px);
+}
+
+.caracteristica h3 {
+  margin-bottom: 12px;
+
+  font-family: var(--font-titulos);
+  font-size: 28px;
+}
+
+.caracteristica p {
+  max-width: 280px;
+  margin: auto;
+
+  color: #c5c2ba;
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   GASTRONOMÍA
+========================================= */
+
+.gastronomia {
+  background: #eee9df;
+}
+
+.imagen-gastronomia {
+  position: relative;
+}
+
+.imagen-gastronomia img {
+  width: 100%;
+  height: 530px;
+
+  object-fit: cover;
+
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.gastronomia-etiqueta {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+
+  width: 145px;
+  height: 145px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--negro);
+  color: var(--dorado);
+
+  border: 1px solid var(--dorado);
+  border-radius: 50%;
+}
+
+.gastronomia-etiqueta span {
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.gastronomia-etiqueta strong {
+  font-family: var(--font-titulos);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.categorias-destacadas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 15px;
+
+  margin: 30px 0;
+}
+
+.categorias-destacadas span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--negro);
+
+  font-size: 13px;
+}
+
+.categorias-destacadas i {
+  color: var(--madera);
+  font-size: 18px;
+}
+
+/* =========================================
+   GALERÍA
+========================================= */
+
+.galeria {
+  background: var(--marfil);
+}
+
+.encabezado-seccion {
+  max-width: 700px;
+
+  margin: 0 auto 45px;
+
+  text-align: center;
+}
+
+.encabezado-seccion .separador {
+  margin: 25px auto;
+}
+
+.encabezado-seccion p {
+  color: #77736b;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.galeria-card {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 350px;
+
+  padding: 0;
+
+  border: none;
+  background: var(--negro);
+
+  overflow: hidden;
+  cursor: pointer;
+
+  text-align: left;
+}
+
+.galeria-card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+.galeria-card:hover img {
+  transform: scale(1.08);
+}
+
+.galeria-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 25px;
+
+  background: linear-gradient(
+    transparent 30%,
+    rgba(0, 0, 0, 0.8)
+  );
+
+  color: var(--marfil);
+}
+
+.galeria-overlay > i {
+  align-self: flex-end;
+
+  padding: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+
+  background: rgba(0, 0, 0, 0.2);
+
+  font-size: 16px;
+}
+
+.galeria-overlay h3 {
+  margin-bottom: 5px;
+
+  font-family: var(--font-titulos);
+  font-size: 30px;
+}
+
+.galeria-overlay p {
+  margin: 0;
+
+  color: #ddd;
+
+  font-size: 12px;
+}
+
+/* =========================================
+   VISUALIZADOR DE IMÁGENES
+========================================= */
+
+.visor-imagen {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(10px);
+
+  animation: aparecer 0.3s ease;
+}
+
+.visor-imagen img {
+  max-width: 90vw;
+  max-height: 85vh;
+
+  object-fit: contain;
+
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.visor-cerrar {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+
+  width: 45px;
+  height: 45px;
+
+  border: 1px solid var(--dorado);
+  background: transparent;
+
+  color: var(--dorado);
+
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* =========================================
+   RESERVACIONES
+========================================= */
+
+.reservaciones {
+  position: relative;
+
+  min-height: 500px;
+  padding: 85px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-image: url('/assets/images/interior2.png');
+  background-position: center;
+  background-size: cover;
+}
+
+.reservaciones-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(20, 20, 18, 0.78);
+}
+
+.reservaciones-contenido {
+  position: relative;
+  z-index: 2;
+
+  max-width: 800px;
+
+  text-align: center;
+  color: var(--marfil);
+}
+
+.icono-reserva {
+  display: block;
+
+  margin-bottom: 20px;
+
+  color: var(--dorado);
+
+  font-size: 40px;
+}
+
+.reservaciones .subtitulo {
+  color: var(--dorado);
+}
+
+.reservaciones h2 {
+  font-family: var(--font-titulos);
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 500;
+}
+
+.reservaciones h2 em {
+  color: var(--dorado);
+  font-weight: 400;
+}
+
+.reservaciones p {
+  max-width: 580px;
+
+  margin: 25px auto 30px;
+
+  color: #dedbd4;
+
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes aparecer {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes flotar {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 991px) {
+
+  .seccion {
+    padding: 70px 0;
+  }
+
+  .imagen-editorial img,
+  .imagen-gastronomia img {
+    height: 420px;
+  }
+
+  .contenido-editorial {
+    padding: 10px 0;
+  }
+
+  .galeria-card {
+    height: 280px;
+  }
+
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 767px) {
+
+  .contenedor {
+    width: 90%;
+  }
+
+  .seccion {
+    padding: 55px 0;
+  }
+
+  .hero {
+    min-height: 78vh;
+    padding: 50px 20px 100px;
+  }
+
+  .hero-logo {
+    width: 110px;
+    height: 110px;
+  }
+
+  .hero-etiqueta {
+    font-size: 9px;
+    letter-spacing: 2px;
+    gap: 10px;
+  }
+
+  .hero-etiqueta span {
+    width: 20px;
+  }
+
+  .hero h1 {
+    font-size: 45px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .hero-botones {
+    flex-direction: column;
+  }
+
+  .hero-botones a {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .imagen-editorial img,
+  .imagen-gastronomia img {
+    height: 350px;
+  }
+
+  .imagen-etiqueta {
+    font-size: 18px;
+    padding: 12px 18px;
+  }
+
+  .contenido-editorial h2,
+  .encabezado-seccion h2 {
+    font-size: 40px;
+  }
+
+  .caracteristicas {
+    padding: 30px 0;
+  }
+
+  .caracteristica {
+    padding: 20px 10px;
+  }
+
+  .gastronomia-etiqueta {
+    width: 110px;
+    height: 110px;
+
+    bottom: 15px;
+    right: 15px;
+  }
+
+  .gastronomia-etiqueta strong {
+    font-size: 26px;
+  }
+
+  .galeria-card {
+    height: 330px;
+  }
+
+  .reservaciones {
+    min-height: 450px;
+    padding: 60px 20px;
+  }
+
+  .reservaciones h2 {
+    font-size: 42px;
+  }
+
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
